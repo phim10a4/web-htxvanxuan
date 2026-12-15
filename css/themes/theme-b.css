@@ -1,0 +1,49 @@
+/* =========================================================================
+   THEME B — "TƯƠI SÁNG": nền trắng, xanh lá tươi + cam, chữ bo tròn,
+   banner chia đôi (chữ trái – ảnh phải).
+   ========================================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
+.theme-b {
+  --green-900: #1b4d2b; --green-800: #2f9e44; --green-600: #37b24d; --green-500: #51cf66; --green-300: #a9e34b;
+  --green-50: #f1faee; --cream: #ffffff; --amber: #ff922b; --amber-600: #f76707; --line: #e6efe3;
+  --radius: 28px; --radius-sm: 16px;
+  --font: "Nunito", system-ui, sans-serif;
+}
+.theme-b h1, .theme-b h2 { font-weight: 900; }
+.theme-b .header { background: rgba(255,255,255,.95); box-shadow: 0 1px 0 var(--line); }
+.theme-b .logo, .theme-b .nav a { color: var(--green-900); }
+.theme-b .nav-toggle span { background: var(--green-900); }
+.theme-b .hero { background: radial-gradient(circle at 15% 80%, #e9f8e1, transparent 45%), linear-gradient(180deg, #f6fcf3, #fff); color: var(--ink); min-height: 92vh; }
+.theme-b .hero__bg { inset: calc(var(--header-h) + 24px) 3% 48px 52%; border-radius: 40px 40px 40px 140px; animation: none; transform: none; box-shadow: 0 30px 60px rgba(47,158,68,.25); }
+.theme-b .hero__bg::after { display: none; }
+.theme-b .hero__content { max-width: 560px; }
+.theme-b .hero h1 { color: var(--green-900); }
+.theme-b .hero h1 span { color: var(--green-800); }
+.theme-b .eyebrow--light { color: var(--green-800); }
+.theme-b .hero__text { color: var(--muted); opacity: 1; }
+.theme-b .hero__badges li { background: #fff; border-color: var(--line); color: var(--green-900); box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+.theme-b .hero .btn--ghost { color: var(--green-800); border-color: var(--green-800); }
+.theme-b .btn--accent { color: #fff; }
+.theme-b .stats { margin-top: 0; }
+.theme-b .stats__grid { background: var(--green-800); box-shadow: none; }
+.theme-b .stat { border-color: rgba(255,255,255,.2); }
+.theme-b .stat strong { color: #fff; }
+.theme-b .stat strong span { color: var(--green-300); }
+.theme-b .stat p { color: rgba(255,255,255,.85); }
+.theme-b .product { box-shadow: none; border: 2px solid var(--line); }
+.theme-b .product:hover { border-color: var(--green-500); }
+.theme-b .highlight { background: linear-gradient(135deg, #fff4e6, #ffe8cc); color: var(--ink); }
+.theme-b .highlight h2 { color: var(--green-900); }
+.theme-b .highlight .eyebrow--light { color: var(--amber-600); }
+.theme-b .contact-section { background: var(--green-50); color: var(--ink); }
+.theme-b .contact h2 { color: var(--green-900); }
+.theme-b .contact__list a { color: var(--green-800); }
+.theme-b .contact__list li > span { background: #fff; }
+.theme-b .contact .btn--ghost { color: var(--green-800); border-color: var(--green-800); }
+.theme-b .contact .eyebrow--light { color: var(--green-800); }
+.theme-b .footer { background: var(--green-900); }
+@media (max-width: 860px) {
+  .theme-b .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+  .theme-b .hero__bg { position: relative; inset: auto; order: 2; height: 300px; margin: 0 4% 2rem; border-radius: 28px; }
+  .theme-b .hero__content { padding-bottom: 1.5rem; }
+}

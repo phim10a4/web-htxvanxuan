@@ -1,0 +1,36 @@
+/* =========================================================================
+   THEME C — "MỘC MẠC": giấy kraft, xanh ô-liu + đất nung, tiêu đề chữ có chân,
+   banner căn giữa, phong cách nông trại thủ công.
+   ========================================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap");
+.theme-c {
+  --green-900: #2f3d1c; --green-800: #4f6b2e; --green-600: #6b8a3a; --green-500: #7f9f45; --green-300: #b5c98a;
+  --green-50: #efe7d6; --cream: #f7f1e5; --amber: #c0672b; --amber-600: #a5531f; --line: #e1d5bd; --muted: #6d6452; --ink: #2c281f;
+  --radius: 6px; --radius-sm: 4px;
+  --shadow: 0 2px 0 rgba(79,107,46,.08); --shadow-lg: 0 14px 30px rgba(60,45,20,.14);
+}
+.theme-c h1, .theme-c h2, .theme-c h3, .theme-c h4 { font-family: "Lora", Georgia, serif; font-weight: 600; }
+.theme-c .hero h1 { font-weight: 700; font-style: italic; }
+.theme-c .hero h1 span { color: #e9c46a; font-style: normal; }
+.theme-c .hero { text-align: center; }
+.theme-c .hero__content { margin-inline: auto; max-width: 820px; }
+.theme-c .hero__actions, .theme-c .hero__badges { justify-content: center; }
+.theme-c .hero__bg::after { background: linear-gradient(180deg, rgba(40,30,15,.55), rgba(47,61,28,.75)); }
+.theme-c .eyebrow::before { display: none; }
+.theme-c .eyebrow { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 1.05rem; color: var(--amber); }
+.theme-c .eyebrow--light { color: #e9c46a; }
+.theme-c .btn { border-radius: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.theme-c .btn--accent { color: #fff; }
+.theme-c .stats__grid { border: 1px solid var(--line); background: #fffaf0; }
+.theme-c .stat strong { font-family: "Lora", serif; }
+.theme-c .section--tint { background: var(--green-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 30c8-6 16-6 22 2-8 4-16 4-22-2z' fill='%234f6b2e' fill-opacity='.06'/%3E%3C/svg%3E"); }
+.theme-c .section__head h2::after { content: "❦"; display: block; color: var(--amber); font-size: 1.3rem; margin-top: .4rem; }
+.theme-c .product, .theme-c .commit, .theme-c .value { border: 1px solid var(--line); background: #fffaf0; }
+.theme-c .product__media { aspect-ratio: 1; }
+.theme-c .tab { border-radius: 4px; }
+.theme-c .about__media::before { border-color: var(--amber); }
+.theme-c .highlight { background: var(--green-800); }
+.theme-c .step__icon { border-radius: 8px; border-style: dashed; background: #fffaf0; }
+.theme-c .gallery__item { border-radius: 4px; border: 6px solid #fffaf0; box-shadow: var(--shadow-lg); }
+.theme-c .contact-section { background: var(--green-900); }
+.theme-c .footer { background: #232c15; }

@@ -226,6 +226,8 @@ p { margin: 0 0 1em; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .footer__nav a { color: rgba(255, 255, 255, .8); }
 .footer__nav a:hover { color: var(--green-300); }
+.footer__legal { width: 100%; font-size: .82rem; line-height: 1.7; color: rgba(255, 255, 255, .6); }
+.footer__legal strong { color: rgba(255, 255, 255, .85); }
 .footer__copy { margin: 0; width: 100%; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .1); text-align: center; }
 
 /* ---------- Floating buttons ---------- */

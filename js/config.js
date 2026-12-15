@@ -6,19 +6,35 @@
 const CONFIG = {
   /* ---------- Thông tin chung ---------- */
   brand: {
-    name: "Hợp tác xã Vạn Xuân",
-    shortName: "HTX Vạn Xuân",
+    name: "Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh",
+    shortName: "HTX Khánh Vĩnh",
+    tagline: "Nông nghiệp Hữu cơ",
     slogan: "Nông sản sạch – Từ đất lành đến bữa cơm nhà",
-    foundedYear: "[CẦN BỔ SUNG]",
+    foundedYear: "2026",
   },
+
+  /* ---------- Thông tin pháp lý (hiện ở chân trang) ---------- */
+  legal: {
+    fullName: "HỢP TÁC XÃ NÔNG NGHIỆP HỮU CƠ KHÁNH VĨNH",
+    abbr: "HTX NNHC KHÁNH VĨNH",
+    regNumber: "4202068872",
+    regInfo: "Đăng ký lần đầu ngày 07/10/2026 tại Phòng Kinh tế – UBND xã Khánh Vĩnh",
+    representative: "Nguyễn Trịnh Khánh Toàn",
+    representativeTitle: "Giám đốc",
+  },
+
+  /* ---------- Giao diện ----------
+     "a" Xanh rừng (mặc định) · "b" Tươi sáng · "c" Mộc mạc · "d" Cao cấp
+     Xem thử nhanh bằng cách thêm ?theme=b vào cuối địa chỉ trang.            */
+  theme: "a",
 
   /* ---------- Liên hệ ---------- */
   contact: {
-    phone: "0900 000 000",            // [CẦN BỔ SUNG] số hotline hiển thị
-    phoneRaw: "0900000000",           // [CẦN BỔ SUNG] số dùng cho nút gọi (không dấu cách)
-    zalo: "0900000000",               // [CẦN BỔ SUNG] số Zalo
-    email: "lienhe@htxvanxuan.vn",    // [CẦN BỔ SUNG]
-    address: "[CẦN BỔ SUNG] Thôn …, Xã …, Huyện …, Tỉnh …",
+    phone: "034 388 9425",
+    phoneRaw: "0343889425",           // số dùng cho nút gọi (không dấu cách)
+    zalo: "0343889425",               // số Zalo – sửa nếu Zalo dùng số khác
+    email: "hiepthu72@gmail.com",
+    address: "Thôn Sông Cầu, Xã Khánh Vĩnh, Tỉnh Khánh Hòa",
     workingHours: "7:00 – 18:00, tất cả các ngày trong tuần",
     facebook: "",                     // link fanpage, để trống sẽ ẩn
     mapEmbed: "",                     // link nhúng Google Maps (src của iframe), để trống sẽ ẩn bản đồ
@@ -29,7 +45,7 @@ const CONFIG = {
   hero: {
     image: "assets/img/vuon-buoi-1.jpg",
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
-    title: "Nông sản sạch từ <span>đất lành</span> Vạn Xuân",
+    title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
     text: "Vườn bưởi, cam, quýt trĩu quả; rau quả bầu, bí, mướp tươi mỗi ngày; gà thảo dược và đàn bò, heo, vịt được nuôi tự nhiên – minh bạch từ gốc đến bàn ăn.",
     ctaPrimary: { label: "Xem sản phẩm", href: "#san-pham" },
     ctaSecondary: { label: "Liên hệ đặt hàng", href: "#lien-he" },
@@ -46,10 +62,10 @@ const CONFIG = {
 
   /* ---------- Giới thiệu ---------- */
   about: {
-    title: "Câu chuyện Vạn Xuân",
+    title: "Câu chuyện Khánh Vĩnh",
     image: "assets/img/vuon-buoi-2.jpg",
     paragraphs: [
-      "Hợp tác xã Vạn Xuân được thành lập từ mong muốn của những người nông dân gắn bó với ruộng vườn: làm ra nông sản mà chính gia đình mình yên tâm ăn mỗi ngày.",
+      "Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh ra đời tại thôn Sông Cầu, xã Khánh Vĩnh (Khánh Hòa) từ mong muốn của những người nông dân gắn bó với ruộng vườn: làm ra nông sản mà chính gia đình mình yên tâm ăn mỗi ngày.",
       "Chúng tôi trồng cây ăn quả có múi, rau quả theo mùa và chăn nuôi khép kín. Phân chuồng từ trại bò được ủ hoai bón lại cho vườn cây, cỏ và phụ phẩm nông nghiệp quay về làm thức ăn cho vật nuôi – một vòng tuần hoàn tự nhiên, hạn chế tối đa hoá chất.",
     ],
     values: [
@@ -122,7 +138,7 @@ const CONFIG = {
 
   /* ---------- Thư viện ảnh & video ---------- */
   gallery: [
-    { type: "image", src: "assets/img/vuon-buoi-1.jpg", caption: "Vườn bưởi HTX Vạn Xuân" },
+    { type: "image", src: "assets/img/vuon-buoi-1.jpg", caption: "Vườn bưởi HTX Khánh Vĩnh" },
     { type: "image", src: "assets/img/vuon-buoi-2.jpg", caption: "Bưởi trĩu cành lúc hoàng hôn" },
     { type: "image", src: "assets/img/vuon-buoi-3.jpg", caption: "Bưởi được chăm sóc tự nhiên, không phun cỏ" },
     { type: "video", src: "assets/video/dan-bo.mp4", poster: "assets/img/poster-dan-bo.jpg", caption: "Đàn bò của hợp tác xã" },

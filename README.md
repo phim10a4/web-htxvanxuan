@@ -1,4 +1,4 @@
-# Website Hợp tác xã Vạn Xuân
+# Website Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh
 
 Website tĩnh (HTML/CSS/JS thuần), không cần cài đặt hay build.
 
@@ -18,3 +18,9 @@ Mở http://localhost:8000
 
 ## Đưa lên mạng
 Có thể dùng GitHub Pages, Netlify hoặc bất kỳ hosting tĩnh nào — chỉ cần tải toàn bộ thư mục lên.
+
+## Chọn giao diện
+Có 4 phương án (ảnh mẫu trong thư mục `mockups/`):
+- `a` Xanh rừng (mặc định) · `b` Tươi sáng · `c` Mộc mạc · `d` Cao cấp
+
+Xem thử: thêm `?theme=b` vào cuối địa chỉ trang. Chọn cố định: sửa `theme: "b"` trong `js/config.js`.

@@ -1,0 +1,48 @@
+/* =========================================================================
+   THEME D — "CAO CẤP": nền xanh rêu đậm + ánh vàng kim, chữ có chân thanh lịch;
+   hợp định vị quà biếu, sản phẩm đặc sản.
+   ========================================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap");
+.theme-d {
+  --bg: #0d2016; --card: #143021; --gold: #c9a45c; --gold-l: #e6cb8f;
+  --green-900: #f2ead8; --green-800: #c9a45c; --green-600: #d8b878; --green-500: #c9a45c; --green-300: #e6cb8f;
+  --green-50: #102719; --cream: #0d2016; --amber: #c9a45c; --amber-600: #e6cb8f;
+  --ink: #e9e4d6; --muted: #a9b5a8; --line: rgba(201,164,92,.22); --white: #ffffff;
+  --radius: 4px; --radius-sm: 2px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35); --shadow-lg: 0 20px 50px rgba(0,0,0,.5);
+}
+.theme-d h1, .theme-d h2, .theme-d h3, .theme-d h4 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; }
+.theme-d a { color: var(--gold); }
+.theme-d .header.is-scrolled, .theme-d .header.is-open { background: rgba(13,32,22,.95); }
+.theme-d .header.is-scrolled .logo, .theme-d .header.is-open .logo, .theme-d .header.is-scrolled .nav a, .theme-d .header.is-open .nav a { color: var(--ink); }
+.theme-d .header.is-scrolled .nav-toggle span, .theme-d .header.is-open .nav-toggle span { background: var(--gold); }
+.theme-d .hero__bg::after { background: linear-gradient(90deg, rgba(8,20,13,.95), rgba(8,20,13,.55) 60%, rgba(8,20,13,.3)); }
+.theme-d .hero h1 span { color: var(--gold-l); font-style: italic; }
+.theme-d .hero__badges li { border-color: var(--line); background: rgba(201,164,92,.08); }
+.theme-d .btn { border-radius: 2px; letter-spacing: .06em; }
+.theme-d .btn--primary, .theme-d .btn--accent { background: linear-gradient(135deg, #e6cb8f, #b8913f); color: #0d2016; box-shadow: none; }
+.theme-d .btn--ghost { border-color: var(--gold); color: var(--gold-l); }
+.theme-d .stats__grid, .theme-d .product, .theme-d .value, .theme-d .commit, .theme-d .tab, .theme-d .step__icon { background: var(--card); border-color: var(--line); }
+.theme-d .stats__grid { border: 1px solid var(--line); }
+.theme-d .stat strong { font-family: "Playfair Display", serif; color: var(--gold-l); }
+.theme-d .tab { color: var(--ink); }
+.theme-d .tab.is-active { background: var(--gold); color: #0d2016; border-color: var(--gold); }
+.theme-d .product { border: 1px solid var(--line); }
+.theme-d .product__icon span { background: rgba(13,32,22,.55); }
+.theme-d .cat-trai-cay, .theme-d .cat-rau-qua, .theme-d .cat-thao-duoc, .theme-d .cat-chan-nuoi { background: radial-gradient(circle, #1d4430, #102719); }
+.theme-d .product__badge { background: var(--gold); color: #0d2016; }
+.theme-d .value__icon { background: rgba(201,164,92,.12); }
+.theme-d .about__tag { background: var(--card); color: var(--gold-l); border: 1px solid var(--line); }
+.theme-d .about__media::before { border-color: var(--gold); }
+.theme-d .highlight { background: radial-gradient(circle at 80% 30%, rgba(201,164,92,.15), transparent 50%), #091910; border-block: 1px solid var(--line); }
+.theme-d .highlight h2, .theme-d .contact h2 { color: var(--ink); }
+.theme-d .checklist li::before { background: var(--gold); }
+.theme-d .process::before { background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px); opacity: .5; }
+.theme-d .gallery__item { background: #000; }
+.theme-d .contact-section { background: #091910; border-top: 1px solid var(--line); }
+.theme-d .contact__list a { color: var(--gold-l); }
+.theme-d .form { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.theme-d .form input, .theme-d .form select, .theme-d .form textarea { background: #0d2016; border-color: var(--line); color: var(--ink); }
+.theme-d .nav { background: inherit; }
+.theme-d .footer { background: #06120b; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .theme-d .nav { background: #0d2016; } .theme-d .nav a { color: var(--ink); } }

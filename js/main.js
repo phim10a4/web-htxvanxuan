@@ -2,6 +2,16 @@
 (function () {
   "use strict";
   const C = CONFIG;
+
+  /* ---- Giao diện (theme): ?theme=b trên URL ưu tiên hơn CONFIG.theme ---- */
+  const theme = (new URLSearchParams(location.search).get("theme") || C.theme || "a").toLowerCase();
+  document.body.classList.add("theme-" + theme);
+  if (theme !== "a") {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = `css/themes/theme-${theme}.css`;
+    document.head.appendChild(l);
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : ""), C);
@@ -161,7 +171,7 @@
     ["✉️", "Email", `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`],
     ["🕒", "Giờ làm việc", esc(ct.workingHours)],
   ];
-  if (ct.facebook) rows.push(["👍", "Facebook", `<a href="${esc(ct.facebook)}" target="_blank" rel="noopener">Fanpage HTX Vạn Xuân</a>`]);
+  if (ct.facebook) rows.push(["👍", "Facebook", `<a href="${esc(ct.facebook)}" target="_blank" rel="noopener">Fanpage ${esc(C.brand.shortName)}</a>`]);
   $("#contactList").innerHTML = rows.map(([i, l, v]) => `<li><span>${i}</span><div><small>${l}</small>${v}</div></li>`).join("");
   $("#contactQuick").innerHTML =
     `<a class="btn btn--accent" href="tel:${esc(ct.phoneRaw)}">📞 Gọi ngay</a>` +
@@ -170,7 +180,7 @@
     `<a href="https://zalo.me/${esc(ct.zalo)}" class="float__btn float__btn--zalo" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a>` +
     `<a href="tel:${esc(ct.phoneRaw)}" class="float__btn float__btn--call" aria-label="Gọi điện">📞</a>`;
   if (ct.mapEmbed) {
-    $("#map").innerHTML = `<iframe src="${esc(ct.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ HTX Vạn Xuân"></iframe>`;
+    $("#map").innerHTML = `<iframe src="${esc(ct.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ ${esc(C.brand.shortName)}"></iframe>`;
   }
 
   const sel = $("#productSelect");
@@ -195,7 +205,7 @@
       try {
         const res = await fetch(ct.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
         if (!res.ok) throw new Error();
-        note.textContent = "Cảm ơn bạn! HTX Vạn Xuân sẽ liên hệ lại sớm.";
+        note.textContent = `Cảm ơn bạn! ${C.brand.shortName} sẽ liên hệ lại sớm.`;
         note.className = "form__note is-ok";
         form.reset();
       } catch {
@@ -210,6 +220,14 @@
     note.className = "form__note is-ok";
   });
 
+  const lg = C.legal;
+  if (lg) {
+    $("#legal").innerHTML =
+      `<strong>${esc(lg.fullName)}</strong> (${esc(lg.abbr)})<br>` +
+      `Mã số HTX: ${esc(lg.regNumber)} – ${esc(lg.regInfo)}<br>` +
+      `Người đại diện theo pháp luật: ${esc(lg.representativeTitle)} ${esc(lg.representative)} · ` +
+      `Trụ sở: ${esc(C.contact.address)} · ĐT: ${esc(C.contact.phone)}`;
+  }
   $("#copy").textContent = `© ${new Date().getFullYear()} ${C.brand.name}. Bảo lưu mọi quyền.`;
 
   /* ---- Hiệu ứng xuất hiện khi cuộn ---- */
