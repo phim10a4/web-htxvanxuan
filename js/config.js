@@ -26,7 +26,7 @@ const CONFIG = {
   /* ---------- Giao diện ----------
      "a" Xanh rừng (mặc định) · "b" Tươi sáng · "c" Mộc mạc · "d" Cao cấp
      Xem thử nhanh bằng cách thêm ?theme=b vào cuối địa chỉ trang.            */
-  theme: "a",
+  theme: "c",   // sếp đã chọn phương án C (Mộc mạc)
 
   /* ---------- Liên hệ ---------- */
   contact: {

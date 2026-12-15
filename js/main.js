@@ -5,12 +5,20 @@
 
   /* ---- Giao diện (theme): ?theme=b trên URL ưu tiên hơn CONFIG.theme ---- */
   const theme = (new URLSearchParams(location.search).get("theme") || C.theme || "a").toLowerCase();
+  document.body.className = document.body.className.replace(/\btheme-\w+/g, "").trim();
   document.body.classList.add("theme-" + theme);
-  if (theme !== "a") {
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = `css/themes/theme-${theme}.css`;
-    document.head.appendChild(l);
+  let themeLink = document.getElementById("themeCss");
+  if (theme === "a") {
+    if (themeLink) themeLink.remove();
+  } else {
+    if (!themeLink) {
+      themeLink = document.createElement("link");
+      themeLink.rel = "stylesheet";
+      themeLink.id = "themeCss";
+      document.head.appendChild(themeLink);
+    }
+    const href = `css/themes/theme-${theme}.css`;
+    if (themeLink.getAttribute("href") !== href) themeLink.setAttribute("href", href);
   }
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

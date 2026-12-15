@@ -21,6 +21,6 @@ Có thể dùng GitHub Pages, Netlify hoặc bất kỳ hosting tĩnh nào — c
 
 ## Chọn giao diện
 Có 4 phương án (ảnh mẫu trong thư mục `mockups/`):
-- `a` Xanh rừng (mặc định) · `b` Tươi sáng · `c` Mộc mạc · `d` Cao cấp
+- `c` Mộc mạc (**đang dùng**) · `a` Xanh rừng · `b` Tươi sáng · `d` Cao cấp
 
-Xem thử: thêm `?theme=b` vào cuối địa chỉ trang. Chọn cố định: sửa `theme: "b"` trong `js/config.js`.
+Xem thử: thêm `?theme=b` vào cuối địa chỉ trang. Đổi hẳn sang phương án khác: sửa `theme` trong `js/config.js`, đồng thời sửa tên file trong thẻ `<link id="themeCss">` và class của `<body>` trong `index.html`.
