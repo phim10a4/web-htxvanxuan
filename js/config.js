@@ -46,18 +46,18 @@ const CONFIG = {
     image: "assets/img/vuon-buoi-1.jpg",
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
     title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
-    text: "Vườn bưởi, cam, quýt trĩu quả; rau quả bầu, bí, mướp tươi mỗi ngày; gà thảo dược và đàn bò, heo, vịt được nuôi tự nhiên – minh bạch từ gốc đến bàn ăn.",
+    text: "12 ha vườn bưởi, cam sành, bơ, chuối trồng theo hướng hữu cơ; gà, vịt nuôi thảo dược và đàn bò chăn thả trên đồi cỏ – minh bạch từ trang trại đến bàn ăn.",
     ctaPrimary: { label: "Xem sản phẩm", href: "#san-pham" },
     ctaSecondary: { label: "Liên hệ đặt hàng", href: "#lien-he" },
-    badges: ["Không chất kích thích tăng trưởng", "Chăn nuôi bằng thảo dược", "Nguồn gốc rõ ràng"],
+    badges: ["Không thuốc bảo vệ thực vật", "Chăn nuôi thảo dược", "Hạn chế tối đa kháng sinh"],
   },
 
-  /* ---------- Con số nổi bật (sửa số cho đúng thực tế) ---------- */
+  /* ---------- Con số nổi bật ---------- */
   stats: [
-    { value: "[?]", unit: "ha", label: "Vườn cây ăn quả" },      // [CẦN BỔ SUNG]
-    { value: "[?]", unit: "+", label: "Hộ thành viên" },          // [CẦN BỔ SUNG]
-    { value: "[?]", unit: "con", label: "Đàn gà thảo dược" },     // [CẦN BỔ SUNG]
-    { value: "100", unit: "%", label: "Sản phẩm tự sản xuất" },
+    { value: "12", unit: "ha", label: "Vườn cây ăn quả & rau" },
+    { value: "6.000", unit: "con", label: "Gà đẻ & gà thịt thảo dược" },
+    { value: "2.000", unit: "con", label: "Vịt xiêm & vịt đồng" },
+    { value: "100", unit: "con", label: "Bò chăn thả đồi cỏ" },
   ],
 
   /* ---------- Giới thiệu ---------- */
@@ -66,12 +66,13 @@ const CONFIG = {
     image: "assets/img/vuon-buoi-2.jpg",
     paragraphs: [
       "Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh ra đời tại thôn Sông Cầu, xã Khánh Vĩnh (Khánh Hòa) từ mong muốn của những người nông dân gắn bó với ruộng vườn: làm ra nông sản mà chính gia đình mình yên tâm ăn mỗi ngày.",
-      "Chúng tôi trồng cây ăn quả có múi, rau quả theo mùa và chăn nuôi khép kín. Phân chuồng từ trại bò được ủ hoai bón lại cho vườn cây, cỏ và phụ phẩm nông nghiệp quay về làm thức ăn cho vật nuôi – một vòng tuần hoàn tự nhiên, hạn chế tối đa hoá chất.",
+      "Trên 12 ha đất, chúng tôi có 5 ha bưởi cho trái quanh năm, cam sành và bơ theo mùa, chuối các loại trồng xen canh cùng rau quả – tất cả canh tác theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật.",
+      "Song song là trang trại chăn nuôi theo hướng thảo dược: 1.000 gà đẻ, 5.000 gà thịt thả vườn, 2.000 vịt xiêm và vịt đồng, cùng 100 con bò chăn thả tự nhiên trên đồi cỏ. Vật nuôi được bổ sung tỏi, gừng, nghệ vào khẩu phần và hạn chế tối đa kháng sinh.",
     ],
     values: [
-      { icon: "🌱", title: "Tự nhiên", text: "Ưu tiên phân hữu cơ, thảo dược; không dùng chất kích thích tăng trưởng." },
-      { icon: "🤝", title: "Minh bạch", text: "Khách hàng có thể đến thăm vườn, trại và xem tận nơi quy trình sản xuất." },
-      { icon: "🛡️", title: "An toàn", text: "Thu hoạch đúng thời gian cách ly, sơ chế sạch, đóng gói cẩn thận." },
+      { icon: "🌱", title: "Hữu cơ", text: "Cây ăn quả và rau trồng theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật." },
+      { icon: "🌿", title: "Thảo dược", text: "Vật nuôi được bổ sung tỏi, gừng, nghệ…; hạn chế tối đa kháng sinh." },
+      { icon: "🤝", title: "Minh bạch", text: "Minh bạch từ trang trại đến bàn ăn – nguồn gốc rõ ràng từng sản phẩm." },
     ],
   },
 
@@ -88,29 +89,33 @@ const CONFIG = {
   ],
   products: [
     { category: "trai-cay", name: "Bưởi", icon: "🍈", image: "assets/img/vuon-buoi-3.jpg", featured: true,
-      text: "Bưởi vỏ mỏng, múi mọng nước, vị ngọt thanh; chăm sóc bằng phân hữu cơ ủ hoai.", season: "Mùa vụ: [CẦN BỔ SUNG]" },
-    { category: "trai-cay", name: "Cam", icon: "🍊", image: "",
-      text: "Cam chín cây, nhiều nước, thơm tự nhiên – thích hợp ăn tươi và vắt nước.", season: "Mùa vụ: [CẦN BỔ SUNG]" },
+      text: "5 ha bưởi trồng theo hướng hữu cơ, không thuốc bảo vệ thực vật; múi mọng nước, vị ngọt thanh.", season: "Có trái quanh năm" },
+    { category: "trai-cay", name: "Cam sành", icon: "🍊", image: "",
+      text: "Cam sành chín cây, nhiều nước, thơm tự nhiên – thích hợp ăn tươi và vắt nước.", season: "Theo mùa" },
+    { category: "trai-cay", name: "Bơ", icon: "🥑", image: "",
+      text: "Bơ dẻo, béo ngậy, trồng tự nhiên trên đất đồi Khánh Vĩnh.", season: "Theo mùa" },
+    { category: "trai-cay", name: "Chuối các loại", icon: "🍌", image: "",
+      text: "Chuối trồng xen canh trong vườn, chín tự nhiên, ngọt thơm.", season: "Quanh năm" },
     { category: "trai-cay", name: "Quýt", icon: "🍊", image: "",
-      text: "Quýt ngọt đậm, dễ bóc, được nhiều gia đình chọn làm quà biếu dịp Tết.", season: "Mùa vụ: [CẦN BỔ SUNG]" },
+      text: "Quýt ngọt đậm, dễ bóc, thích hợp làm quà biếu.", season: "Theo mùa" },
     { category: "rau-qua", name: "Quả bầu", icon: "🥒", image: "",
-      text: "Bầu non hái trong ngày, ruột trắng mềm, nấu canh ngọt mát.", season: "Quanh năm theo vụ" },
+      text: "Bầu non hái trong ngày, ruột trắng mềm, nấu canh ngọt mát.", season: "Theo vụ" },
     { category: "rau-qua", name: "Bí xanh – Bí đỏ", icon: "🎃", image: "",
-      text: "Bí trồng giàn, không phun thuốc kích thích, bảo quản được lâu.", season: "Quanh năm theo vụ" },
+      text: "Bí trồng giàn theo hướng hữu cơ, không thuốc bảo vệ thực vật.", season: "Theo vụ" },
     { category: "rau-qua", name: "Mướp", icon: "🥒", image: "",
-      text: "Mướp hương thơm đặc trưng, non mềm, thu hái mỗi sáng sớm.", season: "Mùa hè – thu" },
+      text: "Mướp hương thơm đặc trưng, non mềm, thu hái mỗi sáng sớm.", season: "Theo vụ" },
     { category: "thao-duoc", name: "Trứng gà Thảo Dược", icon: "🥚", image: "", featured: true,
-      text: "Gà được bổ sung thảo dược trong khẩu phần, trứng lòng đỏ đậm, thơm, ít tanh.", season: "Cung cấp hằng ngày" },
-    { category: "thao-duoc", name: "Thịt gà Thảo Dược", icon: "🍗", image: "", featured: true,
-      text: "Gà thả vườn ăn thảo dược, thịt chắc, da giòn, ngọt thịt – không kháng sinh tăng trọng.", season: "Đặt trước 1–2 ngày" },
-    { category: "chan-nuoi", name: "Bò", icon: "🐄", image: "assets/img/poster-dan-bo.jpg",
-      text: "Bò nuôi chuồng trại thoáng, ăn cỏ và phụ phẩm nông nghiệp, đệm lót sinh học.", season: "Liên hệ để đặt" },
+      text: "Từ đàn 1.000 gà đẻ được bổ sung tỏi, gừng, nghệ vào khẩu phần hằng ngày.", season: "Cung cấp hằng ngày" },
+    { category: "thao-duoc", name: "Gà thịt Thảo Dược", icon: "🍗", image: "", featured: true,
+      text: "5.000 gà thả vườn ở nhiều độ tuổi, ăn thảo dược, hạn chế tối đa kháng sinh – thịt chắc, thơm.", season: "Có hàng quanh năm" },
+    { category: "chan-nuoi", name: "Bò chăn thả", icon: "🐄", image: "assets/img/poster-dan-bo.jpg", featured: true,
+      text: "100 con bò chăn thả tự nhiên trên đồi cỏ, ăn thêm cỏ voi xay trộn bã đậu nành và chuối quả.", season: "Liên hệ để đặt" },
+    { category: "chan-nuoi", name: "Vịt xiêm", icon: "🦆", image: "",
+      text: "Đàn 1.000 vịt xiêm nuôi theo hướng thảo dược, thịt chắc, ít mỡ.", season: "3.000–5.000 con vịt/tháng" },
+    { category: "chan-nuoi", name: "Vịt đồng", icon: "🦆", image: "",
+      text: "Đàn 1.000 vịt đồng nuôi thả tự nhiên, hạn chế tối đa kháng sinh.", season: "3.000–5.000 con vịt/tháng" },
     { category: "chan-nuoi", name: "Heo", icon: "🐖", image: "",
-      text: "Heo nuôi thức ăn sạch, chuồng trại vệ sinh, thịt săn chắc.", season: "Liên hệ để đặt" },
-    { category: "chan-nuoi", name: "Gà", icon: "🐓", image: "",
-      text: "Gà ta thả vườn, vận động nhiều, thịt thơm ngon tự nhiên.", season: "Liên hệ để đặt" },
-    { category: "chan-nuoi", name: "Vịt", icon: "🦆", image: "",
-      text: "Vịt chạy đồng, nuôi thả tự nhiên, ít mỡ, thịt chắc.", season: "Liên hệ để đặt" },
+      text: "Heo nuôi theo hướng thảo dược, chuồng trại sạch sẽ, hạn chế tối đa kháng sinh.", season: "Liên hệ để đặt" },
   ],
 
   /* ---------- Điểm nhấn: Gà thảo dược ---------- */
@@ -118,22 +123,22 @@ const CONFIG = {
     eyebrow: "Sản phẩm đặc trưng",
     title: "Gà & Trứng gà Thảo Dược",
     image: "",   // [CẦN BỔ SUNG] ảnh gà / trứng thật, ví dụ "assets/img/ga-thao-duoc.jpg"
-    text: "Đàn gà được nuôi thả trong vườn, bổ sung các loại thảo dược vào khẩu phần ăn hằng ngày giúp gà khoẻ mạnh tự nhiên, hạn chế dùng thuốc.",
+    text: "Đàn gà được nuôi thả trong vườn, bổ sung thảo dược vào khẩu phần ăn hằng ngày giúp gà khoẻ mạnh tự nhiên, hạn chế tối đa dùng kháng sinh.",
     points: [
-      "Khẩu phần bổ sung thảo dược: [CẦN BỔ SUNG – ví dụ: gừng, tỏi, nghệ, lá sả…]",
-      "Nuôi thả vườn, có không gian vận động",
-      "Không sử dụng chất tăng trọng",
-      "Trứng thu nhặt trong ngày, lòng đỏ đậm màu",
+      "Khẩu phần bổ sung thảo dược: tỏi, gừng, nghệ…",
+      "1.000 gà đẻ cho trứng thảo dược mỗi ngày",
+      "5.000 gà thịt thả vườn ở nhiều độ tuổi – nguồn hàng đều quanh năm",
+      "Hạn chế tối đa kháng sinh",
     ],
   },
 
   /* ---------- Quy trình ---------- */
   process: [
-    { icon: "🌾", title: "Đất & giống", text: "Cải tạo đất bằng phân chuồng ủ hoai, chọn giống khoẻ, phù hợp thổ nhưỡng." },
-    { icon: "💧", title: "Chăm sóc tự nhiên", text: "Tưới tiêu hợp lý, làm cỏ thủ công, ưu tiên chế phẩm sinh học." },
-    { icon: "🐓", title: "Chăn nuôi khép kín", text: "Đệm lót sinh học, thức ăn sạch, bổ sung thảo dược cho vật nuôi." },
-    { icon: "🧺", title: "Thu hoạch & sơ chế", text: "Thu hái đúng độ chín, sơ chế và đóng gói ngay trong ngày." },
-    { icon: "🚚", title: "Giao tận tay", text: "Giao hàng tươi tới khách lẻ, đại lý, bếp ăn và nhà hàng." },
+    { icon: "🌾", title: "Đất & giống", text: "Cải tạo đất bằng phân chuồng ủ hoai, chọn giống khoẻ, phù hợp đất đồi Khánh Vĩnh." },
+    { icon: "💧", title: "Canh tác hữu cơ", text: "Không thuốc bảo vệ thực vật; xen canh chuối, rau quả trong vườn cây ăn trái." },
+    { icon: "🐄", title: "Chăn nuôi thảo dược", text: "Bò chăn thả đồi cỏ; gà, vịt ăn bổ sung tỏi, gừng, nghệ; hạn chế tối đa kháng sinh." },
+    { icon: "🧺", title: "Thu hoạch & sơ chế", text: "Thu hái đúng độ chín, sơ chế và đóng gói cẩn thận." },
+    { icon: "🚚", title: "Đến bàn ăn", text: "Minh bạch từ trang trại đến bàn ăn của mỗi gia đình." },
   ],
 
   /* ---------- Thư viện ảnh & video ---------- */
@@ -147,10 +152,10 @@ const CONFIG = {
 
   /* ---------- Cam kết ---------- */
   commitments: [
-    { icon: "✅", title: "Không chất cấm", text: "Không sử dụng chất kích thích tăng trưởng, chất bảo quản độc hại." },
-    { icon: "🔍", title: "Truy xuất nguồn gốc", text: "Mỗi sản phẩm đều biết rõ vườn, trại và ngày thu hoạch." },
-    { icon: "🏡", title: "Mời thăm vườn", text: "Khách hàng được chào đón tham quan vườn và trại bất cứ lúc nào." },
-    { icon: "↩️", title: "Đổi trả tận tâm", text: "Sản phẩm không đạt chất lượng sẽ được đổi mới hoặc hoàn tiền." },
+    { icon: "✅", title: "Không thuốc BVTV", text: "Cây ăn quả và rau trồng theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật." },
+    { icon: "🌿", title: "Chăn nuôi thảo dược", text: "Bổ sung tỏi, gừng, nghệ… vào khẩu phần; hạn chế tối đa kháng sinh." },
+    { icon: "🐄", title: "Chăn thả tự nhiên", text: "Bò thả đồi cỏ, gà vịt nuôi thả vườn – vật nuôi khoẻ mạnh tự nhiên." },
+    { icon: "🔍", title: "Minh bạch", text: "Minh bạch từ trang trại đến bàn ăn, nguồn gốc rõ ràng từng sản phẩm." },
   ],
   certifications: [], // [CẦN BỔ SUNG] ví dụ: ["VietGAP", "OCOP 3 sao"] — để trống sẽ ẩn
 
