@@ -20,7 +20,7 @@ Mở http://localhost:8000
 Có thể dùng GitHub Pages, Netlify hoặc bất kỳ hosting tĩnh nào — chỉ cần tải toàn bộ thư mục lên.
 
 ## Chọn giao diện
-Có 4 phương án (ảnh mẫu trong thư mục `mockups/`):
+Có 4 phương án. Ảnh chụp từng phần của bản đang dùng (C) trên máy tính nằm trong thư mục `mockups/`.
 - `c` Mộc mạc (**đang dùng**) · `a` Xanh rừng · `b` Tươi sáng · `d` Cao cấp
 
 Xem thử: thêm `?theme=b` vào cuối địa chỉ trang. Đổi hẳn sang phương án khác: sửa `theme` trong `js/config.js`, đồng thời sửa tên file trong thẻ `<link id="themeCss">` và class của `<body>` trong `index.html`.

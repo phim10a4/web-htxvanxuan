@@ -108,7 +108,9 @@
   $("#hlTitle").textContent = hl.title;
   $("#hlText").textContent = hl.text;
   $("#hlPoints").innerHTML = hl.points.map((p) => `<li>${esc(p)}</li>`).join("");
-  $("#hlMedia").innerHTML = hl.image
+  $("#hlMedia").innerHTML = hl.video
+    ? `<video src="${esc(hl.video)}" poster="${esc(hl.image || "")}" autoplay muted loop playsinline aria-label="${esc(hl.title)}"></video>`
+    : hl.image
     ? `<img src="${esc(hl.image)}" alt="${esc(hl.title)}" loading="lazy" />`
     : `<div class="hl-art"><span class="hl-art__egg">🥚</span><span class="hl-art__hen">🐓</span><span class="hl-art__leaf">🌿</span></div>`;
 

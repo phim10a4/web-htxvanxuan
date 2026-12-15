@@ -34,3 +34,4 @@
 .theme-c .gallery__item { border-radius: 4px; border: 6px solid #fffaf0; box-shadow: var(--shadow-lg); }
 .theme-c .contact-section { background: var(--green-900); }
 .theme-c .footer { background: #232c15; }
+.theme-c .hero__text { margin-inline: auto; }

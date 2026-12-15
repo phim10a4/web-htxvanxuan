@@ -106,7 +106,7 @@ const CONFIG = {
       text: "Mướp hương thơm đặc trưng, non mềm, thu hái mỗi sáng sớm.", season: "Theo vụ" },
     { category: "thao-duoc", name: "Trứng gà Thảo Dược", icon: "🥚", image: "", featured: true,
       text: "Từ đàn 1.000 gà đẻ được bổ sung tỏi, gừng, nghệ vào khẩu phần hằng ngày.", season: "Cung cấp hằng ngày" },
-    { category: "thao-duoc", name: "Gà thịt Thảo Dược", icon: "🍗", image: "", featured: true,
+    { category: "thao-duoc", name: "Gà thịt Thảo Dược", icon: "🍗", image: "assets/img/ga-tha-vuon.jpg", featured: true,
       text: "5.000 gà thả vườn ở nhiều độ tuổi, ăn thảo dược, hạn chế tối đa kháng sinh – thịt chắc, thơm.", season: "Có hàng quanh năm" },
     { category: "chan-nuoi", name: "Bò chăn thả", icon: "🐄", image: "assets/img/poster-dan-bo.jpg", featured: true,
       text: "100 con bò chăn thả tự nhiên trên đồi cỏ, ăn thêm cỏ voi xay trộn bã đậu nành và chuối quả.", season: "Liên hệ để đặt" },
@@ -122,7 +122,8 @@ const CONFIG = {
   highlight: {
     eyebrow: "Sản phẩm đặc trưng",
     title: "Gà & Trứng gà Thảo Dược",
-    image: "",   // [CẦN BỔ SUNG] ảnh gà / trứng thật, ví dụ "assets/img/ga-thao-duoc.jpg"
+    image: "assets/img/ga-thao-duoc.jpg",
+    video: "assets/video/ga-tha-vuon-1.mp4",   // video tự chạy không tiếng; để "" sẽ chỉ hiện ảnh
     text: "Đàn gà được nuôi thả trong vườn, bổ sung thảo dược vào khẩu phần ăn hằng ngày giúp gà khoẻ mạnh tự nhiên, hạn chế tối đa dùng kháng sinh.",
     points: [
       "Khẩu phần bổ sung thảo dược: tỏi, gừng, nghệ…",
@@ -146,6 +147,10 @@ const CONFIG = {
     { type: "image", src: "assets/img/vuon-buoi-1.jpg", caption: "Vườn bưởi HTX Khánh Vĩnh" },
     { type: "image", src: "assets/img/vuon-buoi-2.jpg", caption: "Bưởi trĩu cành lúc hoàng hôn" },
     { type: "image", src: "assets/img/vuon-buoi-3.jpg", caption: "Bưởi được chăm sóc tự nhiên, không phun cỏ" },
+    { type: "image", src: "assets/img/ga-thao-duoc.jpg", caption: "Gà thả vườn dưới chân núi" },
+    { type: "image", src: "assets/img/ga-tha-vuon.jpg", caption: "Gà thịt thảo dược thả vườn" },
+    { type: "video", src: "assets/video/ga-tha-vuon-1.mp4", poster: "assets/img/poster-ga-1.jpg", caption: "Đàn gà thả vườn" },
+    { type: "video", src: "assets/video/ga-tha-vuon-2.mp4", poster: "assets/img/poster-ga-2.jpg", caption: "Khu nuôi gà thả có rào lưới" },
     { type: "video", src: "assets/video/dan-bo.mp4", poster: "assets/img/poster-dan-bo.jpg", caption: "Đàn bò của hợp tác xã" },
     { type: "video", src: "assets/video/chuong-trai.mp4", poster: "assets/img/poster-chuong-trai.jpg", caption: "Chuồng trại với đệm lót sinh học" },
   ],
