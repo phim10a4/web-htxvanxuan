@@ -48,6 +48,13 @@
   /* ---- Hero ---- */
   const h = C.hero;
   $("#heroBg").style.backgroundImage = `url("${h.image}")`;
+  // Video nền chỉ chạy trên màn hình lớn, không bật chế độ tiết kiệm dữ liệu / giảm chuyển động
+  const lowData = navigator.connection && navigator.connection.saveData;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (h.video && window.innerWidth >= 768 && !lowData && !reduceMotion) {
+    $("#heroBg").insertAdjacentHTML("afterbegin",
+      `<video src="${esc(h.video)}" poster="${esc(h.image)}" autoplay muted loop playsinline aria-hidden="true"></video>`);
+  }
   $("#heroEyebrow").textContent = h.eyebrow;
   $("#heroTitle").innerHTML = h.title; // cho phép <span> nhấn mạnh
   $("#heroText").textContent = h.text;
@@ -123,7 +130,7 @@
   $("#gallery").innerHTML = C.gallery
     .map((g, i) => {
       const thumb = g.type === "video" ? g.poster || "" : g.src;
-      return `<button class="gallery__item reveal${g.type === "video" ? " is-video" : ""}" data-index="${i}" aria-label="${esc(g.caption)}">
+      return `<button class="gallery__item reveal${g.type === "video" ? " is-video" : ""}${g.wide ? " is-wide" : ""}" data-index="${i}" aria-label="${esc(g.caption)}">
         <img src="${esc(thumb)}" alt="${esc(g.caption)}" loading="lazy" />
         ${g.type === "video" ? '<span class="play">▶</span>' : ""}
         <span class="gallery__cap">${esc(g.caption)}</span></button>`;

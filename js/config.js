@@ -43,7 +43,8 @@ const CONFIG = {
 
   /* ---------- Banner đầu trang ---------- */
   hero: {
-    image: "assets/img/vuon-buoi-1.jpg",
+    image: "assets/img/vuon-buoi-1.jpg",              // ảnh nền (hiện khi chưa tải xong video / trên điện thoại)
+    video: "assets/video/hero-vuon.mp4",              // video nền trên máy tính; để "" nếu chỉ muốn dùng ảnh
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
     title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
     text: "12 ha vườn bưởi, cam sành, bơ, chuối trồng theo hướng hữu cơ; gà, vịt nuôi thảo dược và đàn bò chăn thả trên đồi cỏ – minh bạch từ trang trại đến bàn ăn.",
@@ -110,12 +111,12 @@ const CONFIG = {
       text: "5.000 gà thả vườn ở nhiều độ tuổi, ăn thảo dược, hạn chế tối đa kháng sinh – thịt chắc, thơm.", season: "Có hàng quanh năm" },
     { category: "chan-nuoi", name: "Bò chăn thả", icon: "🐄", image: "assets/img/poster-dan-bo.jpg", featured: true,
       text: "100 con bò chăn thả tự nhiên trên đồi cỏ, ăn thêm cỏ voi xay trộn bã đậu nành và chuối quả.", season: "Liên hệ để đặt" },
-    { category: "chan-nuoi", name: "Vịt xiêm", icon: "🦆", image: "",
-      text: "Đàn 1.000 vịt xiêm nuôi theo hướng thảo dược, thịt chắc, ít mỡ.", season: "3.000–5.000 con vịt/tháng" },
+    { category: "chan-nuoi", name: "Vịt xiêm", icon: "🦆", image: "assets/img/vit-xiem.jpg",
+      text: "Đàn 1.000 vịt xiêm thả dưới tán vườn bưởi, nuôi theo hướng thảo dược, thịt chắc, ít mỡ.", season: "3.000–5.000 con vịt/tháng" },
     { category: "chan-nuoi", name: "Vịt đồng", icon: "🦆", image: "",
       text: "Đàn 1.000 vịt đồng nuôi thả tự nhiên, hạn chế tối đa kháng sinh.", season: "3.000–5.000 con vịt/tháng" },
-    { category: "chan-nuoi", name: "Heo", icon: "🐖", image: "",
-      text: "Heo nuôi theo hướng thảo dược, chuồng trại sạch sẽ, hạn chế tối đa kháng sinh.", season: "Liên hệ để đặt" },
+    { category: "chan-nuoi", name: "Heo", icon: "🐖", image: "assets/img/heo.jpg",
+      text: "Heo thả trên đất đồi, ăn thêm chuối quả, nuôi theo hướng thảo dược, hạn chế tối đa kháng sinh.", season: "Liên hệ để đặt" },
   ],
 
   /* ---------- Điểm nhấn: Gà thảo dược ---------- */
@@ -144,15 +145,21 @@ const CONFIG = {
 
   /* ---------- Thư viện ảnh & video ---------- */
   gallery: [
+    // wide: true → ô rộng gấp đôi, dùng cho video quay ngang
     { type: "image", src: "assets/img/vuon-buoi-1.jpg", caption: "Vườn bưởi HTX Khánh Vĩnh" },
     { type: "image", src: "assets/img/vuon-buoi-2.jpg", caption: "Bưởi trĩu cành lúc hoàng hôn" },
-    { type: "image", src: "assets/img/vuon-buoi-3.jpg", caption: "Bưởi được chăm sóc tự nhiên, không phun cỏ" },
-    { type: "image", src: "assets/img/ga-thao-duoc.jpg", caption: "Gà thả vườn dưới chân núi" },
-    { type: "image", src: "assets/img/ga-tha-vuon.jpg", caption: "Gà thịt thảo dược thả vườn" },
+    { type: "image", src: "assets/img/vuon-buoi-3.jpg", caption: "Bưởi được chăm sóc tự nhiên" },
+    { type: "image", src: "assets/img/vit-xiem-vuon-buoi.jpg", caption: "Vịt xiêm thả dưới tán vườn bưởi" },
+    { type: "image", src: "assets/img/heo-an-chuoi.jpg", caption: "Heo ăn chuối quả trên đồi" },
+    { type: "video", wide: true, src: "assets/video/vuon-buoi-toan-canh.mp4", poster: "assets/img/poster-vuon-buoi-toan-canh.jpg", caption: "Toàn cảnh vườn bưởi" },
     { type: "video", src: "assets/video/ga-tha-vuon-1.mp4", poster: "assets/img/poster-ga-1.jpg", caption: "Đàn gà thả vườn" },
     { type: "video", src: "assets/video/ga-tha-vuon-2.mp4", poster: "assets/img/poster-ga-2.jpg", caption: "Khu nuôi gà thả có rào lưới" },
+    { type: "video", wide: true, src: "assets/video/dan-heo.mp4", poster: "assets/img/poster-dan-heo.jpg", caption: "Đàn heo của hợp tác xã" },
     { type: "video", src: "assets/video/dan-bo.mp4", poster: "assets/img/poster-dan-bo.jpg", caption: "Đàn bò của hợp tác xã" },
     { type: "video", src: "assets/video/chuong-trai.mp4", poster: "assets/img/poster-chuong-trai.jpg", caption: "Chuồng trại với đệm lót sinh học" },
+    { type: "video", src: "assets/video/cham-soc-vuon-buoi.mp4", poster: "assets/img/poster-cham-soc-vuon-buoi.jpg", caption: "Thành viên HTX chăm sóc vườn bưởi" },
+    { type: "video", src: "assets/video/heo-an-chuoi.mp4", poster: "assets/img/poster-heo-an-chuoi.jpg", caption: "Heo ăn chuối quả" },
+    { type: "video", wide: true, src: "assets/video/hero-vuon.mp4", poster: "assets/img/poster-hero-vuon.jpg", caption: "Vịt thả dưới tán vườn bưởi" },
   ],
 
   /* ---------- Cam kết ---------- */
