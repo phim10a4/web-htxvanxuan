@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hợp tác xã Vạn Xuân – Nông sản sạch, gà thảo dược, cây ăn quả</title>
+  <meta name="description" content="Hợp tác xã Vạn Xuân: bưởi, cam, quýt, bầu, bí, mướp; trứng gà và thịt gà Thảo Dược; chăn nuôi bò, heo, gà, vịt theo hướng tự nhiên, an toàn." />
+  <meta property="og:title" content="Hợp tác xã Vạn Xuân – Nông sản sạch" />
+  <meta property="og:description" content="Cây ăn quả, rau quả, gà thảo dược và chăn nuôi khép kín theo hướng hữu cơ." />
+  <meta property="og:image" content="assets/img/vuon-buoi-1.jpg" />
+  <meta name="theme-color" content="#1f5e3b" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Trang chủ">
+        <img src="assets/img/favicon.svg" alt="" class="logo__mark" />
+        <span class="logo__text"><strong data-bind="brand.shortName"></strong><small>Nông sản sạch</small></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <a class="btn btn--primary btn--sm header__cta" href="#lien-he">Đặt hàng</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" id="heroBg"></div>
+      <div class="container hero__content">
+        <p class="eyebrow eyebrow--light" id="heroEyebrow"></p>
+        <h1 id="heroTitle"></h1>
+        <p class="hero__text" id="heroText"></p>
+        <div class="hero__actions" id="heroActions"></div>
+        <ul class="hero__badges" id="heroBadges"></ul>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container stats__grid" id="stats"></div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="gioi-thieu">
+      <div class="container about">
+        <div class="about__media reveal">
+          <img id="aboutImg" alt="Vườn cây HTX Vạn Xuân" loading="lazy" />
+          <div class="about__tag">🌿 Canh tác tuần hoàn</div>
+        </div>
+        <div class="about__body reveal">
+          <p class="eyebrow">Về chúng tôi</p>
+          <h2 id="aboutTitle"></h2>
+          <div id="aboutText"></div>
+          <div class="values" id="values"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section section--tint" id="san-pham">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Sản phẩm</p>
+          <h2>Nông sản của Vạn Xuân</h2>
+          <p>Từ vườn cây ăn quả, giàn rau quả đến trại chăn nuôi – tất cả đều do hợp tác xã tự sản xuất.</p>
+        </div>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- Highlight -->
+    <section class="section highlight" id="thao-duoc">
+      <div class="container highlight__inner">
+        <div class="highlight__body reveal">
+          <p class="eyebrow eyebrow--light" id="hlEyebrow"></p>
+          <h2 id="hlTitle"></h2>
+          <p id="hlText"></p>
+          <ul class="checklist" id="hlPoints"></ul>
+          <a href="#lien-he" class="btn btn--accent">Đặt gà / trứng thảo dược</a>
+        </div>
+        <div class="highlight__media reveal" id="hlMedia"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="quy-trinh">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Quy trình</p>
+          <h2>Từ đất lành đến bữa cơm nhà</h2>
+          <p>Một vòng tuần hoàn khép kín: phân chuồng nuôi cây, phụ phẩm nuôi vật nuôi.</p>
+        </div>
+        <ol class="process" id="process"></ol>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section--tint" id="thu-vien">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Hình ảnh thực tế</p>
+          <h2>Vườn & trại Vạn Xuân</h2>
+          <p>Hình ảnh và video được ghi lại trực tiếp tại hợp tác xã.</p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- Commitments -->
+    <section class="section" id="cam-ket">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Cam kết</p>
+          <h2>An toàn là ưu tiên số một</h2>
+        </div>
+        <div class="commitments" id="commitments"></div>
+        <div class="certs" id="certs"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-section" id="lien-he">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <p class="eyebrow eyebrow--light">Liên hệ</p>
+          <h2>Đặt hàng & tham quan vườn</h2>
+          <p>Gọi điện, nhắn Zalo hoặc để lại thông tin – chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.</p>
+          <ul class="contact__list" id="contactList"></ul>
+          <div class="contact__quick" id="contactQuick"></div>
+        </div>
+        <form class="form reveal" id="contactForm" novalidate>
+          <h3>Gửi yêu cầu</h3>
+          <div class="form__row">
+            <label>Họ và tên<input name="name" required placeholder="Nguyễn Văn A" /></label>
+            <label>Số điện thoại<input name="phone" type="tel" required placeholder="09xx xxx xxx" pattern="[0-9 +.]{9,15}" /></label>
+          </div>
+          <label>Sản phẩm quan tâm
+            <select name="product" id="productSelect"><option value="">-- Chọn sản phẩm --</option></select>
+          </label>
+          <label>Nội dung<textarea name="message" rows="4" placeholder="Số lượng, địa chỉ giao hàng, thời gian…"></textarea></label>
+          <button type="submit" class="btn btn--primary btn--block">Gửi yêu cầu</button>
+          <p class="form__note" id="formNote" role="status"></p>
+        </form>
+      </div>
+      <div class="container map" id="map"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="logo logo--light">
+          <img src="assets/img/favicon.svg" alt="" class="logo__mark" />
+          <span class="logo__text"><strong data-bind="brand.name"></strong><small data-bind="brand.slogan"></small></span>
+        </a>
+      </div>
+      <nav class="footer__nav" id="footerNav"></nav>
+      <p class="footer__copy" id="copy"></p>
+    </div>
+  </footer>
+
+  <!-- Floating contact buttons -->
+  <div class="float" id="float"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" aria-label="Đóng">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Trước">‹</button>
+    <figure class="lightbox__figure"><div id="lbContent"></div><figcaption id="lbCaption"></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Sau">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
