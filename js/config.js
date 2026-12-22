@@ -41,7 +41,7 @@ const CONFIG = {
     workingHours: "",                 // [CẦN BỔ SUNG] ví dụ "7:00 – 17:00, thứ 2 – chủ nhật"; để trống sẽ ẩn
     facebook: "",                     // link fanpage, để trống sẽ ẩn
     mapEmbed: "",                     // link nhúng Google Maps (src của iframe), để trống sẽ ẩn bản đồ
-    formEndpoint: "",                 // (tuỳ chọn) link Formspree/Google Apps Script nhận form; để trống → gửi qua email
+    formEndpoint: "",                 // link Google Apps Script nhận đơn (xem nhan-don-hang/HUONG-DAN.md); để trống → mở ứng dụng email của khách
   },
 
   /* ---------- Banner đầu trang ---------- */
@@ -66,7 +66,7 @@ const CONFIG = {
 
   /* ---------- Giới thiệu ---------- */
   about: {
-    title: "Chuyện của một vùng đất lành",
+    title: "Câu chuyện đất lành",
     image: "assets/img/vuon-buoi-2.jpg",
     paragraphs: [
       "Ở Khánh Vĩnh, buổi sáng bắt đầu bằng tiếng gà gọi nhau trong vườn, bằng đàn bò thong thả lên đồi khi núi còn vương mây. Giữa khung cảnh ấy, tại thôn Sông Cầu, chúng tôi chọn một cách làm nông không vội: để cây lớn theo mùa, để vật nuôi được chạy nhảy, và để đất có thời gian hồi lại sức.",

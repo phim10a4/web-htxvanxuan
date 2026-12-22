@@ -221,15 +221,25 @@
     }
     const data = Object.fromEntries(new FormData(form));
     if (ct.formEndpoint) {
+      const btn = form.querySelector('[type="submit"]');
+      const btnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Đang gửi…";
+      note.textContent = "";
       try {
-        const res = await fetch(ct.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
-        if (!res.ok) throw new Error();
+        // URLSearchParams: định dạng mà Google Apps Script đọc được
+        const res = await fetch(ct.formEndpoint, { method: "POST", body: new URLSearchParams(data) });
+        const reply = await res.json();
+        if (!res.ok || !reply.ok) throw new Error(reply.error);
         note.textContent = `Cảm ơn bạn! ${C.brand.shortName} sẽ liên hệ lại sớm.`;
         note.className = "form__note is-ok";
         form.reset();
       } catch {
         note.textContent = `Gửi chưa thành công, vui lòng gọi ${ct.phone}.`;
         note.className = "form__note is-error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = btnText;
       }
       return;
     }

@@ -10,6 +10,9 @@ Tìm các chỗ ghi `[CẦN BỔ SUNG]` và thay bằng thông tin thật.
 - Thêm video: chép vào `assets/video/`, thêm 1 dòng vào `gallery`.
 - Đổi màu: sửa biến trong khối `:root` đầu file `css/style.css`.
 
+## Nhận đơn tự động
+Đơn từ form được gửi vào Gmail và Google Sheet. Cài đặt theo `nhan-don-hang/HUONG-DAN.md`.
+
 ## Chạy thử trên máy
 ```bash
 python3 -m http.server 8000
