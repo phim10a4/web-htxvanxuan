@@ -20,7 +20,9 @@ python3 -m http.server 8000
 Mở http://localhost:8000
 
 ## Đưa lên mạng
-Có thể dùng GitHub Pages, Netlify hoặc bất kỳ hosting tĩnh nào — chỉ cần tải toàn bộ thư mục lên.
+Website chạy trên Cloudflare Workers, tự cập nhật mỗi khi có thay đổi trên GitHub.
+- `wrangler.jsonc`: cấu hình Cloudflare. `.assetsignore`: những thứ không đưa lên web.
+- Khi có tên miền riêng: đổi địa chỉ `og:url` và `og:image` trong `index.html`.
 
 ## Chọn giao diện
 Có 4 phương án. Ảnh chụp từng phần của bản đang dùng (A) trên máy tính nằm trong thư mục `mockups/`.
