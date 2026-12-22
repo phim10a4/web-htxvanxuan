@@ -10,6 +10,7 @@ const CONFIG = {
   MUI_GIO: "Asia/Ho_Chi_Minh",
   TIEU_DE_COT: ["Thời gian", "Họ tên", "Số điện thoại", "Sản phẩm", "Nội dung", "Trạng thái"],
   TRANG_THAI_MOI: "Mới",
+  CHAN_TRUNG_GIAY: 600,                    // cùng số, cùng nội dung gửi lại trong 10 phút chỉ tính 1 đơn
   DO_DAI_TOI_DA: { name: 100, phone: 20, product: 100, message: 2000 },
 };
 
@@ -30,7 +31,7 @@ function doPost(e) {
     }
 
     const thoiGian = Utilities.formatDate(new Date(), CONFIG.MUI_GIO, "dd/MM/yyyy HH:mm");
-    ghiVaoSheet(don, thoiGian);
+    if (!ghiVaoSheet(don, thoiGian)) return traLoi({ ok: true });   // đơn trùng: đã lưu trước đó
     try {
       guiEmail(don, thoiGian);
     } catch (loi) {
@@ -47,6 +48,11 @@ function ghiVaoSheet(don, thoiGian) {
   const khoa = LockService.getScriptLock();
   khoa.waitLock(20000);   // hai khách gửi cùng lúc không ghi đè nhau
   try {
+    const boNho = CacheService.getScriptCache();
+    const ma = Utilities.base64Encode(Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256, JSON.stringify(don), Utilities.Charset.UTF_8));
+    if (boNho.get(ma)) return false;
+
     const file = SpreadsheetApp.getActiveSpreadsheet();
     let sheet = file.getSheetByName(CONFIG.TEN_TRANG_TINH);
     if (!sheet) sheet = file.insertSheet(CONFIG.TEN_TRANG_TINH);
@@ -59,6 +65,8 @@ function ghiVaoSheet(don, thoiGian) {
     const dong = [thoiGian, don.name, don.phone, don.product, don.message, CONFIG.TRANG_THAI_MOI];
     sheet.appendRow(dong.map((o) => (o ? "'" + o : "")));
     SpreadsheetApp.flush();
+    boNho.put(ma, "1", CONFIG.CHAN_TRUNG_GIAY);
+    return true;
   } finally {
     khoa.releaseLock();
   }

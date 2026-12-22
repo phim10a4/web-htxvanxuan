@@ -47,7 +47,12 @@
 
   /* ---- Hero ---- */
   const h = C.hero;
-  $("#heroBg").style.backgroundImage = `url("${h.image}")`;
+  const setHeroImage = () => {
+    const img = h.imageMobile && window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches ? h.imageMobile : h.image;
+    $("#heroBg").style.backgroundImage = `url("${img}")`;
+  };
+  setHeroImage();
+  window.addEventListener("resize", setHeroImage);
   // Video nền chỉ chạy trên màn hình lớn, không bật chế độ tiết kiệm dữ liệu / giảm chuyển động
   const lowData = navigator.connection && navigator.connection.saveData;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,13 +79,13 @@
   $("#aboutTitle").textContent = a.title;
   $("#aboutText").innerHTML = a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
   $("#values").innerHTML = a.values
-    .map((v) => `<div class="value"><span class="value__icon">${v.icon}</span><div><h4>${esc(v.title)}</h4><p>${esc(v.text)}</p></div></div>`)
+    .map((v) => `<div class="value"><span class="value__icon">${v.icon}</span><div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div></div>`)
     .join("");
 
   /* ---- Products ---- */
   const catLabel = Object.fromEntries(C.productCategories.map((c) => [c.id, c.label]));
   $("#tabs").innerHTML = C.productCategories
-    .map((c, i) => `<button class="tab${i === 0 ? " is-active" : ""}" role="tab" data-cat="${esc(c.id)}">${esc(c.label)}</button>`)
+    .map((c, i) => `<button class="tab${i === 0 ? " is-active" : ""}" type="button" aria-pressed="${i === 0}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`)
     .join("");
   $("#products").innerHTML = C.products
     .map((p) => {
@@ -94,7 +99,7 @@
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.text)}</p>
           <div class="product__foot"><small>${esc(p.season || "")}</small>
-            <a href="#lien-he" class="product__order" data-product="${esc(p.name)}">Đặt hàng →</a></div>
+            <a href="#dat-hang" class="product__order" data-product="${esc(p.name)}" aria-label="Đặt hàng → ${esc(p.name)}">Đặt hàng →</a></div>
         </div>
       </article>`;
     })
@@ -102,7 +107,10 @@
   $("#tabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab");
     if (!btn) return;
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t === btn));
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.classList.toggle("is-active", t === btn);
+      t.setAttribute("aria-pressed", t === btn);
+    });
     const cat = btn.dataset.cat;
     document.querySelectorAll(".product").forEach((p) => {
       p.hidden = !(cat === "all" || p.dataset.cat === cat);
@@ -117,29 +125,46 @@
   $("#hlCta").textContent = hl.cta;
   $("#hlPoints").innerHTML = hl.points.map((p) => `<li>${esc(p)}</li>`).join("");
   $("#hlMedia").innerHTML = hl.video
-    ? `<video src="${esc(hl.video)}" poster="${esc(hl.image || "")}" autoplay muted loop playsinline aria-label="${esc(hl.title)}"></video>`
+    ? `<video src="${esc(hl.video)}" poster="${esc(hl.image || "")}" preload="none" muted loop playsinline aria-label="${esc(hl.title)}"></video>`
     : hl.image
     ? `<img src="${esc(hl.image)}" alt="${esc(hl.title)}" loading="lazy" />`
     : `<div class="hl-art"><span class="hl-art__egg">🥚</span><span class="hl-art__hen">🐓</span><span class="hl-art__leaf">🌿</span></div>`;
 
+  // Video chỉ tải khi khách cuộn tới và tự dừng khi cuộn qua, đỡ tốn dữ liệu di động
+  const hlVideo = $("#hlMedia video");
+  if (hlVideo) {
+    if (lowData || reduceMotion || !("IntersectionObserver" in window)) hlVideo.controls = true;
+    else new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) hlVideo.play().catch(() => { hlVideo.controls = true; });
+      else hlVideo.pause();
+    }, { threshold: 0.2 }).observe(hlVideo);
+  }
+
   /* ---- Process ---- */
   $("#process").innerHTML = C.process
-    .map((s, i) => `<li class="step reveal"><span class="step__num">${String(i + 1).padStart(2, "0")}</span><span class="step__icon">${s.icon}</span><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></li>`)
+    .map((s, i) => `<li class="step reveal"><span class="step__num">${String(i + 1).padStart(2, "0")}</span><span class="step__icon">${s.icon}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`)
     .join("");
 
   /* ---- Gallery + Lightbox ---- */
   $("#gallery").innerHTML = C.gallery
     .map((g, i) => {
-      const thumb = g.type === "video" ? g.poster || "" : g.src;
-      return `<button class="gallery__item reveal${g.type === "video" ? " is-video" : ""}${g.wide ? " is-wide" : ""}" data-index="${i}" aria-label="${esc(g.caption)}">
-        <img src="${esc(thumb)}" alt="${esc(g.caption)}" loading="lazy" />
+      const thumb = g.thumb || (g.type === "video" ? g.poster || "" : g.src);
+      return `<button type="button" class="gallery__item reveal${g.type === "video" ? " is-video" : ""}${g.wide ? " is-wide" : ""}" data-index="${i}" aria-label="${g.type === "video" ? "Xem video: " : "Xem ảnh: "}${esc(g.caption)}">
+        <img src="${esc(thumb)}" alt="" loading="lazy" />
         ${g.type === "video" ? '<span class="play">▶</span>' : ""}
         <span class="gallery__cap">${esc(g.caption)}</span></button>`;
     })
     .join("");
 
+  // Điện thoại chỉ hiện trước một phần ảnh cho trang đỡ dài
+  $("#galleryMore").addEventListener("click", () => {
+    $("#gallery").classList.add("is-all");
+    $("#galleryMore").remove();
+  });
+
   const lb = $("#lightbox");
   let lbIndex = 0;
+  let lbOpener = null;
   const showLb = (i) => {
     lbIndex = (i + C.gallery.length) % C.gallery.length;
     const g = C.gallery[lbIndex];
@@ -148,16 +173,24 @@
         ? `<video src="${esc(g.src)}" poster="${esc(g.poster || "")}" controls autoplay playsinline></video>`
         : `<img src="${esc(g.src)}" alt="${esc(g.caption)}" />`;
     $("#lbCaption").textContent = g.caption;
+    if (!lb.classList.contains("is-open")) {
+      lbOpener = document.activeElement;
+      history.pushState({ lightbox: true }, "");   // nút Quay lại của điện thoại sẽ đóng ảnh, không thoát trang
+    }
     lb.classList.add("is-open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (!lb.contains(document.activeElement)) $("#lbClose").focus();
   };
-  const closeLb = () => {
+  const closeLb = () => history.back();
+  window.addEventListener("popstate", () => {
+    if (!lb.classList.contains("is-open")) return;
     lb.classList.remove("is-open");
     lb.setAttribute("aria-hidden", "true");
     $("#lbContent").innerHTML = "";
     document.body.style.overflow = "";
-  };
+    if (lbOpener) lbOpener.focus({ preventScroll: true });
+  });
   $("#gallery").addEventListener("click", (e) => {
     const it = e.target.closest(".gallery__item");
     if (it) showLb(+it.dataset.index);
@@ -171,11 +204,26 @@
     if (e.key === "Escape") closeLb();
     if (e.key === "ArrowLeft") showLb(lbIndex - 1);
     if (e.key === "ArrowRight") showLb(lbIndex + 1);
+    if (e.key === "Tab") {   // giữ con trỏ bàn phím trong khung xem ảnh
+      const f = [...lb.querySelectorAll("button, video")];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  // Vuốt trái / phải để chuyển ảnh
+  let touchX = null;
+  lb.addEventListener("touchstart", (e) => { touchX = e.touches.length === 1 && e.target.tagName !== "VIDEO" ? e.touches[0].clientX : null; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
   });
 
   /* ---- Commitments ---- */
   $("#commitments").innerHTML = C.commitments
-    .map((c) => `<div class="commit reveal"><span>${c.icon}</span><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`)
+    .map((c) => `<div class="commit reveal"><span>${c.icon}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`)
     .join("");
   if (C.certifications && C.certifications.length) {
     $("#certs").innerHTML = `<p>Chứng nhận:</p>` + C.certifications.map((c) => `<span class="cert">🏅 ${esc(c)}</span>`).join("");
@@ -197,7 +245,7 @@
     `<a class="btn btn--ghost" href="https://zalo.me/${esc(ct.zalo)}" target="_blank" rel="noopener">💬 Nhắn Zalo</a>`;
   $("#float").innerHTML =
     `<a href="https://zalo.me/${esc(ct.zalo)}" class="float__btn float__btn--zalo" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a>` +
-    `<a href="tel:${esc(ct.phoneRaw)}" class="float__btn float__btn--call" aria-label="Gọi điện">📞</a>`;
+    `<a href="tel:${esc(ct.phoneRaw)}" class="float__btn float__btn--call" aria-label="Gọi điện"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.57a1 1 0 0 1-.25 1.02z"/></svg></a>`;
   if (ct.mapEmbed) {
     $("#map").innerHTML = `<iframe src="${esc(ct.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ ${esc(C.brand.shortName)}"></iframe>`;
   }
@@ -214,30 +262,42 @@
   const note = $("#formNote");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      note.textContent = "Vui lòng nhập họ tên và số điện thoại hợp lệ.";
+    const data = Object.fromEntries(new FormData(form));
+    data.name = data.name.trim();
+    data.phone = data.phone.replace(/[^0-9+]/g, "");   // khách gõ 0912-345-678 hay (091) 234 5678 đều được
+    const bad = {
+      name: data.name ? "" : "Vui lòng nhập họ và tên.",
+      phone: /^(\+?84|0)\d{9,10}$/.test(data.phone) ? "" : "Số điện thoại chưa đúng, ví dụ 0912 345 678.",
+    };
+    Object.keys(bad).forEach((k) => form.elements[k].setAttribute("aria-invalid", !!bad[k]));
+    const firstBad = Object.keys(bad).find((k) => bad[k]);
+    if (firstBad) {
+      note.textContent = bad[firstBad];
       note.className = "form__note is-error";
+      form.elements[firstBad].focus();
       return;
     }
-    const data = Object.fromEntries(new FormData(form));
     if (ct.formEndpoint) {
       const btn = form.querySelector('[type="submit"]');
       const btnText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Đang gửi…";
       note.textContent = "";
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 30000);   // mạng yếu: không để khách chờ mãi
       try {
         // URLSearchParams: định dạng mà Google Apps Script đọc được
-        const res = await fetch(ct.formEndpoint, { method: "POST", body: new URLSearchParams(data) });
+        const res = await fetch(ct.formEndpoint, { method: "POST", body: new URLSearchParams(data), signal: abort.signal });
         const reply = await res.json();
         if (!res.ok || !reply.ok) throw new Error(reply.error);
-        note.textContent = `Cảm ơn bạn! ${C.brand.shortName} sẽ liên hệ lại sớm.`;
+        note.textContent = `Cảm ơn bạn! ${C.brand.shortName} đã nhận yêu cầu và sẽ gọi lại số ${data.phone}.`;
         note.className = "form__note is-ok";
         form.reset();
       } catch {
-        note.textContent = `Gửi chưa thành công, vui lòng gọi ${ct.phone}.`;
+        note.innerHTML = `Chưa gửi được. Vui lòng gọi <a href="tel:${esc(ct.phoneRaw)}">${esc(ct.phone)}</a> hoặc <a href="https://zalo.me/${esc(ct.zalo)}" target="_blank" rel="noopener">nhắn Zalo</a>.`;
         note.className = "form__note is-error";
       } finally {
+        clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = btnText;
       }
@@ -258,6 +318,35 @@
       `Trụ sở: ${esc(C.contact.address)} · ĐT: ${esc(lg.phone || C.contact.phone)}`;
   }
   $("#copy").textContent = `© ${new Date().getFullYear()} ${C.brand.name}. Bảo lưu mọi quyền.`;
+
+  /* ---- Thông tin cho Google (tên, địa chỉ, điện thoại) ---- */
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: C.brand.name,
+    alternateName: C.brand.shortName,
+    slogan: C.brand.slogan,
+    url: location.origin + "/",
+    image: $('meta[property="og:image"]').content,
+    telephone: "+84" + ct.phoneRaw.replace(/^0/, ""),
+    email: ct.email,
+    address: { "@type": "PostalAddress", streetAddress: ct.address, addressRegion: "Khánh Hòa", addressCountry: "VN" },
+    makesOffer: C.products.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Product", name: p.name, description: p.text } })),
+  });
+  document.head.appendChild(ld);
+
+  if ("IntersectionObserver" in window) {
+    // Tô đậm mục menu đang xem
+    const links = [...document.querySelectorAll("#nav a")];
+    const spy = new IntersectionObserver((ens) => ens.forEach((en) => {
+      if (en.isIntersecting) links.forEach((l) => l.getAttribute("href") === "#" + en.target.id ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main > section").forEach((s) => spy.observe(s));
+    // Ẩn nút nổi khi đang ở phần liên hệ để không che biểu mẫu
+    new IntersectionObserver(([en]) => $("#float").classList.toggle("is-hidden", en.isIntersecting), { rootMargin: "0px 0px -25% 0px" }).observe($("#lien-he"));
+  }
 
   /* ---- Hiệu ứng xuất hiện khi cuộn ---- */
   const io = "IntersectionObserver" in window

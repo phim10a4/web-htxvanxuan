@@ -7,7 +7,8 @@
   <meta name="description" content="Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh (Khánh Hòa): bưởi, cam trồng theo hướng hữu cơ; gà, vịt nuôi theo hướng thảo dược; bò và heo rừng lai thả đồi, thức ăn xanh tự nhiên." />
   <meta property="og:title" content="HTX Nông nghiệp Hữu cơ Khánh Vĩnh – Nông sản sạch" />
   <meta property="og:description" content="Bưởi, cam trồng hướng hữu cơ; gà, vịt nuôi thảo dược; bò và heo rừng lai thả đồi." />
-  <!-- Đổi 2 địa chỉ dưới đây khi có tên miền riêng -->
+  <!-- Đổi 3 địa chỉ dưới đây khi có tên miền riêng (và trong robots.txt, sitemap.xml) -->
+  <link rel="canonical" href="https://htxkhanhvinh.huyhoangdo1999.workers.dev/" />
   <meta property="og:url" content="https://htxkhanhvinh.huyhoangdo1999.workers.dev/" />
   <meta property="og:image" content="https://htxkhanhvinh.huyhoangdo1999.workers.dev/assets/img/the-chia-se.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -16,22 +17,26 @@
   <meta property="og:locale" content="vi_VN" />
   <meta name="theme-color" content="#1f5e3b" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png" />
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="theme-a">
+  <a class="skip" href="#gioi-thieu">Bỏ qua menu</a>
+  <noscript><p class="noscript">Trình duyệt đang tắt JavaScript nên trang chưa hiện đủ. Đặt hàng: <a href="tel:0379921763">0379 921 763</a></p></noscript>
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="Trang chủ">
+      <a href="#top" class="logo">
         <img src="assets/img/favicon.svg" alt="" class="logo__mark" />
         <span class="logo__text"><strong data-bind="brand.shortName"></strong><small data-bind="brand.tagline"></small></span>
       </a>
-      <nav class="nav" id="nav"></nav>
-      <a class="btn btn--primary btn--sm header__cta" href="#lien-he">Đặt hàng</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Menu chính"></nav>
+      <a class="btn btn--primary btn--sm header__cta" href="#dat-hang">Đặt hàng</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -77,7 +82,7 @@
           <h2>Nông sản Khánh Vĩnh</h2>
           <p>Từ vườn cây ăn quả đến trại chăn nuôi – tất cả đều do hợp tác xã tự sản xuất.</p>
         </div>
-        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Lọc sản phẩm"></div>
         <div class="products" id="products"></div>
       </div>
     </section>
@@ -90,7 +95,7 @@
           <h2 id="hlTitle"></h2>
           <p id="hlText"></p>
           <ul class="checklist" id="hlPoints"></ul>
-          <a href="#lien-he" class="btn btn--accent" id="hlCta" data-product="Gà"></a>
+          <a href="#dat-hang" class="btn btn--accent" id="hlCta" data-product="Gà"></a>
         </div>
         <div class="highlight__media reveal" id="hlMedia"></div>
       </div>
@@ -117,6 +122,7 @@
           <p>Hình ảnh và video được ghi lại trực tiếp tại hợp tác xã.</p>
         </div>
         <div class="gallery" id="gallery"></div>
+        <button type="button" class="btn btn--primary gallery__more" id="galleryMore">Xem thêm ảnh & video</button>
       </div>
     </section>
 
@@ -142,20 +148,22 @@
           <ul class="contact__list" id="contactList"></ul>
           <div class="contact__quick" id="contactQuick"></div>
         </div>
-        <form class="form reveal" id="contactForm" novalidate>
+        <div class="reveal" id="dat-hang">
+        <form class="form" id="contactForm" novalidate>
           <h3>Gửi yêu cầu</h3>
           <div class="form__row">
-            <label>Họ và tên<input name="name" required placeholder="Nguyễn Văn A" /></label>
-            <label>Số điện thoại<input name="phone" type="tel" required placeholder="09xx xxx xxx" pattern="[0-9 +.]{9,15}" /></label>
+            <label>Họ và tên *<input name="name" required maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A" /></label>
+            <label>Số điện thoại *<input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="09xx xxx xxx" /></label>
           </div>
           <label>Sản phẩm quan tâm
             <select name="product" id="productSelect"><option value="">-- Chọn sản phẩm --</option></select>
           </label>
-          <label>Nội dung<textarea name="message" rows="4" placeholder="Số lượng, địa chỉ giao hàng, thời gian…"></textarea></label>
+          <label>Nội dung<textarea name="message" rows="4" maxlength="2000" placeholder="Số lượng, địa chỉ giao hàng, thời gian…"></textarea></label>
           <input class="form__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn--primary btn--block">Gửi yêu cầu</button>
           <p class="form__note" id="formNote" role="status"></p>
         </form>
+        </div>
       </div>
       <div class="container map" id="map"></div>
     </section>
@@ -169,17 +177,17 @@
           <span class="logo__text"><strong data-bind="brand.name"></strong><small data-bind="brand.slogan"></small></span>
         </a>
       </div>
-      <nav class="footer__nav" id="footerNav"></nav>
+      <nav class="footer__nav" id="footerNav" aria-label="Menu chân trang"></nav>
       <div class="footer__legal" id="legal"></div>
       <p class="footer__copy" id="copy"></p>
     </div>
   </footer>
 
   <!-- Floating contact buttons -->
-  <div class="float" id="float"></div>
+  <nav class="float" id="float" aria-label="Liên hệ nhanh"></nav>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh và video" aria-hidden="true">
     <button class="lightbox__close" id="lbClose" aria-label="Đóng">×</button>
     <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Trước">‹</button>
     <figure class="lightbox__figure"><div id="lbContent"></div><figcaption id="lbCaption"></figcaption></figure>

@@ -6,7 +6,7 @@ Website tĩnh (HTML/CSS/JS thuần), không cần cài đặt hay build.
 Toàn bộ chữ, sản phẩm, ảnh, video, thông tin liên hệ nằm trong **`js/config.js`**.
 Tìm các chỗ ghi `[CẦN BỔ SUNG]` và thay bằng thông tin thật.
 
-- Thêm ảnh: chép vào `assets/img/`, rồi điền đường dẫn vào trường `image` của sản phẩm.
+- Thêm ảnh: chép vào `assets/img/`, rồi điền đường dẫn vào trường `image` của sản phẩm. Nên dùng ảnh WebP hoặc JPG dưới 300 KB. Khi thay ảnh hãy đặt **tên file mới**, vì máy khách nhớ ảnh cũ 7 ngày.
 - Thêm video: chép vào `assets/video/`, thêm 1 dòng vào `gallery`.
 - Đổi màu: sửa biến trong khối `:root` đầu file `css/style.css`.
 
@@ -22,7 +22,8 @@ Mở http://localhost:8000
 ## Đưa lên mạng
 Website chạy trên Cloudflare Workers, tự cập nhật mỗi khi có thay đổi trên GitHub.
 - `wrangler.jsonc`: cấu hình Cloudflare. `.assetsignore`: những thứ không đưa lên web.
-- Khi có tên miền riêng: đổi địa chỉ `og:url` và `og:image` trong `index.html`.
+- `_headers`: bộ nhớ đệm và bảo mật. Muốn nhúng dịch vụ ngoài (chat, thống kê…) phải thêm địa chỉ của nó vào `Content-Security-Policy`.
+- Khi có tên miền riêng: đổi địa chỉ `canonical`, `og:url`, `og:image` trong `index.html`, và trong `robots.txt`, `sitemap.xml`.
 
 ## Chọn giao diện
 Có 4 phương án. Ảnh chụp từng phần của bản đang dùng (A) trên máy tính nằm trong thư mục `mockups/`.

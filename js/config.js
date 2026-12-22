@@ -46,7 +46,8 @@ const CONFIG = {
 
   /* ---------- Banner đầu trang ---------- */
   hero: {
-    image: "assets/img/hero-vuon-buoi.jpg",           // ảnh nền đầu trang
+    image: "assets/img/hero-vuon-buoi.webp",          // ảnh nền đầu trang (máy tính)
+    imageMobile: "assets/img/hero-vuon-buoi-doc.webp", // ảnh nền dọc cho điện thoại; để "" sẽ dùng ảnh trên
     video: "",                                        // để "" là dùng ảnh cố định; điền đường dẫn video nếu muốn nền chuyển động
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
     title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
@@ -67,7 +68,7 @@ const CONFIG = {
   /* ---------- Giới thiệu ---------- */
   about: {
     title: "Câu chuyện đất lành",
-    image: "assets/img/vuon-buoi-2.jpg",
+    image: "assets/img/vuon-buoi-2.webp",
     paragraphs: [
       "Ở Khánh Vĩnh, buổi sáng bắt đầu bằng tiếng gà gọi nhau trong vườn, bằng đàn bò thong thả lên đồi khi núi còn vương mây. Giữa khung cảnh ấy, tại thôn Sông Cầu, chúng tôi chọn một cách làm nông không vội: để cây lớn theo mùa, để vật nuôi được chạy nhảy, và để đất có thời gian hồi lại sức.",
       "Ở đây, thứ gì cũng có ích cho nhau. Bò ăn cỏ trên đồi, phân bò trở về bón cho gốc bưởi, gốc cam. Dưới tán bưởi, đàn vịt tìm bóng mát. Chuối chín thành bữa ăn cho đàn heo rừng lai. Nhờ vòng tuần hoàn ấy, 12 ha vườn đồi xanh tốt mà không cần đến thuốc bảo vệ thực vật, còn gà được chăm bằng tỏi, gừng, nghệ – những thứ quen thuộc trong gian bếp Việt.",
@@ -91,17 +92,17 @@ const CONFIG = {
   ],
   // Chỉ đưa lên những loại đã có ảnh thật. Khi có ảnh loại mới thì thêm 1 khối { … } vào đây.
   products: [
-    { category: "trai-cay", name: "Bưởi", icon: "🍈", image: "assets/img/sp-buoi.jpg", featured: true,
+    { category: "trai-cay", name: "Bưởi", icon: "🍈", image: "assets/img/sp-buoi.webp", featured: true,
       text: "5 ha bưởi trồng theo hướng hữu cơ, bón phân bò, không dùng thuốc bảo vệ thực vật.", season: "Có trái quanh năm" },
-    { category: "trai-cay", name: "Cam", icon: "🍊", image: "assets/img/sp-cam.jpg",
+    { category: "trai-cay", name: "Cam", icon: "🍊", image: "assets/img/sp-cam.webp",
       text: "Cam trồng theo hướng hữu cơ trên đất đồi Khánh Vĩnh, không dùng thuốc bảo vệ thực vật.", season: "Theo mùa" },
-    { category: "chan-nuoi", name: "Gà", icon: "🐓", image: "assets/img/sp-ga.jpg", featured: true,
+    { category: "chan-nuoi", name: "Gà", icon: "🐓", image: "assets/img/sp-ga.webp", featured: true,
       text: "Đàn 6.000 con ở nhiều độ tuổi, thả vườn, ăn bổ sung tỏi, gừng, nghệ; hạn chế tối đa kháng sinh.", season: "Liên hệ để đặt" },
-    { category: "chan-nuoi", name: "Vịt", icon: "🦆", image: "assets/img/sp-vit.jpg",
+    { category: "chan-nuoi", name: "Vịt", icon: "🦆", image: "assets/img/sp-vit.webp",
       text: "Vịt thả dưới tán vườn bưởi, nuôi theo hướng thảo dược, hạn chế tối đa kháng sinh.", season: "Xuất bán 3.000–5.000 con/tháng" },
-    { category: "chan-nuoi", name: "Bò", icon: "🐄", image: "assets/img/sp-bo.jpg", featured: true,
+    { category: "chan-nuoi", name: "Bò", icon: "🐄", image: "assets/img/sp-bo.webp", featured: true,
       text: "100 con bò chăn thả tự nhiên trên đồi cỏ, ăn thêm cỏ voi xay trộn xác đậu nành và chuối quả.", season: "Liên hệ để đặt" },
-    { category: "chan-nuoi", name: "Heo rừng lai", icon: "🐖", image: "assets/img/sp-heo.jpg",
+    { category: "chan-nuoi", name: "Heo rừng lai", icon: "🐖", image: "assets/img/sp-heo.webp",
       text: "Thả rông trên đất đồi, ăn chuối, cỏ voi xay trộn xác đậu nành – nguồn thức ăn xanh, gần với tự nhiên.", season: "Liên hệ để đặt" },
   ],
 
@@ -109,7 +110,7 @@ const CONFIG = {
   highlight: {
     eyebrow: "Sản phẩm đặc trưng",
     title: "Gà thả vườn nuôi thảo dược",
-    image: "assets/img/ga-thao-duoc.jpg",
+    image: "assets/img/ga-thao-duoc.webp",
     video: "assets/video/ga-noi-bat.mp4",   // video tự chạy không tiếng; để "" sẽ chỉ hiện ảnh
     text: "Đàn gà được nuôi thả trong vườn, bổ sung thảo dược vào khẩu phần ăn hằng ngày giúp gà khoẻ mạnh tự nhiên, hạn chế tối đa dùng kháng sinh.",
     points: [
@@ -132,27 +133,28 @@ const CONFIG = {
 
   /* ---------- Thư viện ảnh & video ---------- */
   gallery: [
+    // thumb: ảnh nhỏ hiện ở lưới cho nhẹ; không có thì bỏ dòng thumb, web tự dùng ảnh lớn
     // wide: true → ô rộng gấp đôi, dùng cho ảnh / video chụp ngang
-    { type: "image", src: "assets/img/bo-2.jpg", caption: "Đàn bò chăn thả trên đồi cỏ" },
-    { type: "image", src: "assets/img/buoi-trai-cay.jpg", caption: "Bưởi sai trái trong vườn" },
-    { type: "image", src: "assets/img/cam-2.jpg", caption: "Cam bắt đầu chín trên cây" },
-    { type: "image", wide: true, src: "assets/img/cam-3.jpg", caption: "Vườn cam của hợp tác xã" },
-    { type: "video", src: "assets/video/dan-bo.mp4", poster: "assets/img/poster-dan-bo.jpg", caption: "Đàn bò của hợp tác xã" },
-    { type: "video", src: "assets/video/ga-tha-vuon-3.mp4", poster: "assets/img/poster-ga-3.jpg", caption: "Đàn gà thả vườn buổi chiều" },
-    { type: "video", wide: true, src: "assets/video/vuon-buoi-toan-canh.mp4", poster: "assets/img/poster-vuon-buoi-toan-canh.jpg", caption: "Toàn cảnh vườn bưởi" },
-    { type: "image", src: "assets/img/vuon-buoi-2.jpg", caption: "Bưởi trĩu cành lúc hoàng hôn" },
-    { type: "image", src: "assets/img/cam-1.jpg", caption: "Cam trong vườn" },
-    { type: "image", wide: true, src: "assets/img/ga-1.jpg", caption: "Gà thả vườn ở nhiều độ tuổi" },
-    { type: "video", src: "assets/video/ga-tha-vuon-4.mp4", poster: "assets/img/poster-ga-4.jpg", caption: "Khu nuôi gà thả có rào lưới" },
-    { type: "video", src: "assets/video/cham-soc-vuon-buoi.mp4", poster: "assets/img/poster-cham-soc-vuon-buoi.jpg", caption: "Bón phân bò cho vườn bưởi" },
-    { type: "video", wide: true, src: "assets/video/dan-heo.mp4", poster: "assets/img/poster-dan-heo.jpg", caption: "Đàn heo rừng lai" },
-    { type: "video", src: "assets/video/heo-an-chuoi.mp4", poster: "assets/img/poster-heo-an-chuoi.jpg", caption: "Heo rừng lai ăn chuối quả" },
-    { type: "video", src: "assets/video/chuong-trai.mp4", poster: "assets/img/poster-chuong-trai.jpg", caption: "Chuồng trại của hợp tác xã" },
-    { type: "image", src: "assets/img/vit-vuon-buoi.jpg", caption: "Vịt thả dưới tán vườn bưởi" },
-    { type: "image", src: "assets/img/heo-an-chuoi.jpg", caption: "Heo rừng lai trên đồi" },
-    { type: "video", wide: true, src: "assets/video/hero-vuon.mp4", poster: "assets/img/poster-hero-vuon.jpg", caption: "Vịt trong vườn bưởi" },
-    { type: "image", src: "assets/img/bo-1.jpg", caption: "Bò gặm cỏ dưới chân núi" },
-    { type: "image", src: "assets/img/vuon-buoi-3.jpg", caption: "Bưởi được chăm sóc tự nhiên" },
+    { type: "image", src: "assets/img/bo-2.webp", thumb: "assets/img/nho/bo-2.webp", caption: "Đàn bò chăn thả trên đồi cỏ" },
+    { type: "image", src: "assets/img/buoi-trai-cay.webp", thumb: "assets/img/nho/buoi-trai-cay.webp", caption: "Bưởi sai trái trong vườn" },
+    { type: "image", src: "assets/img/cam-2.webp", thumb: "assets/img/nho/cam-2.webp", caption: "Cam bắt đầu chín trên cây" },
+    { type: "image", wide: true, src: "assets/img/cam-3.webp", thumb: "assets/img/nho/cam-3.webp", caption: "Vườn cam của hợp tác xã" },
+    { type: "video", src: "assets/video/dan-bo.mp4", poster: "assets/img/poster-dan-bo.webp", thumb: "assets/img/nho/poster-dan-bo.webp", caption: "Đàn bò của hợp tác xã" },
+    { type: "video", src: "assets/video/ga-tha-vuon-3.mp4", poster: "assets/img/poster-ga-3.webp", thumb: "assets/img/nho/poster-ga-3.webp", caption: "Đàn gà thả vườn buổi chiều" },
+    { type: "video", wide: true, src: "assets/video/vuon-buoi-toan-canh.mp4", poster: "assets/img/poster-vuon-buoi-toan-canh.webp", thumb: "assets/img/nho/poster-vuon-buoi-toan-canh.webp", caption: "Toàn cảnh vườn bưởi" },
+    { type: "image", src: "assets/img/vuon-buoi-2.webp", thumb: "assets/img/nho/vuon-buoi-2.webp", caption: "Bưởi trĩu cành lúc hoàng hôn" },
+    { type: "image", src: "assets/img/cam-1.webp", thumb: "assets/img/nho/cam-1.webp", caption: "Cam trong vườn" },
+    { type: "image", wide: true, src: "assets/img/ga-1.webp", thumb: "assets/img/nho/ga-1.webp", caption: "Gà thả vườn ở nhiều độ tuổi" },
+    { type: "video", src: "assets/video/ga-tha-vuon-4.mp4", poster: "assets/img/poster-ga-4.webp", thumb: "assets/img/nho/poster-ga-4.webp", caption: "Khu nuôi gà thả có rào lưới" },
+    { type: "video", src: "assets/video/cham-soc-vuon-buoi.mp4", poster: "assets/img/poster-cham-soc-vuon-buoi.webp", thumb: "assets/img/nho/poster-cham-soc-vuon-buoi.webp", caption: "Bón phân bò cho vườn bưởi" },
+    { type: "video", wide: true, src: "assets/video/dan-heo.mp4", poster: "assets/img/poster-dan-heo.webp", thumb: "assets/img/nho/poster-dan-heo.webp", caption: "Đàn heo rừng lai" },
+    { type: "video", src: "assets/video/heo-an-chuoi.mp4", poster: "assets/img/poster-heo-an-chuoi.webp", thumb: "assets/img/nho/poster-heo-an-chuoi.webp", caption: "Heo rừng lai ăn chuối quả" },
+    { type: "video", src: "assets/video/chuong-trai.mp4", poster: "assets/img/poster-chuong-trai.webp", thumb: "assets/img/nho/poster-chuong-trai.webp", caption: "Chuồng trại của hợp tác xã" },
+    { type: "image", src: "assets/img/vit-vuon-buoi.webp", thumb: "assets/img/nho/vit-vuon-buoi.webp", caption: "Vịt thả dưới tán vườn bưởi" },
+    { type: "image", src: "assets/img/heo-an-chuoi.webp", thumb: "assets/img/nho/heo-an-chuoi.webp", caption: "Heo rừng lai trên đồi" },
+    { type: "video", wide: true, src: "assets/video/hero-vuon.mp4", poster: "assets/img/poster-hero-vuon.webp", thumb: "assets/img/nho/poster-hero-vuon.webp", caption: "Vịt trong vườn bưởi" },
+    { type: "image", src: "assets/img/bo-1.webp", thumb: "assets/img/nho/bo-1.webp", caption: "Bò gặm cỏ dưới chân núi" },
+    { type: "image", src: "assets/img/vuon-buoi-3.webp", thumb: "assets/img/nho/vuon-buoi-3.webp", caption: "Bưởi được chăm sóc tự nhiên" },
   ],
 
   /* ---------- Cam kết ---------- */
