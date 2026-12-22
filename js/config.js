@@ -46,8 +46,8 @@ const CONFIG = {
 
   /* ---------- Banner đầu trang ---------- */
   hero: {
-    image: "assets/img/vuon-buoi-1.jpg",              // ảnh nền (hiện khi chưa tải xong video / trên điện thoại)
-    video: "assets/video/hero-vuon.mp4",              // video nền trên máy tính; để "" nếu chỉ muốn dùng ảnh
+    image: "assets/img/hero-vuon-buoi.jpg",           // ảnh nền đầu trang
+    video: "",                                        // để "" là dùng ảnh cố định; điền đường dẫn video nếu muốn nền chuyển động
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
     title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
     text: "12 ha vườn với bưởi, cam trồng theo hướng hữu cơ; gà, vịt nuôi theo hướng thảo dược; heo rừng lai và đàn bò thả trên đất đồi – minh bạch từ trang trại đến bàn ăn.",
