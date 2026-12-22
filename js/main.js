@@ -185,9 +185,10 @@
   const ct = C.contact;
   const rows = [
     ["📍", "Địa chỉ", esc(ct.address)],
-    ["📞", "Hotline", `<a href="tel:${esc(ct.phoneRaw)}">${esc(ct.phone)}</a>`],
+    ["📞", ct.person ? `Đặt hàng – ${esc(ct.person)}` : "Hotline", `<a href="tel:${esc(ct.phoneRaw)}">${esc(ct.phone)}</a>`],
     ["✉️", "Email", `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`],
   ];
+  if (ct.visit) rows.push(["🌳", "Tham quan vườn", esc(ct.visit)]);
   if (ct.workingHours) rows.push(["🕒", "Giờ làm việc", esc(ct.workingHours)]);
   if (ct.facebook) rows.push(["👍", "Facebook", `<a href="${esc(ct.facebook)}" target="_blank" rel="noopener">Fanpage ${esc(C.brand.shortName)}</a>`]);
   $("#contactList").innerHTML = rows.map(([i, l, v]) => `<li><span>${i}</span><div><small>${l}</small>${v}</div></li>`).join("");
@@ -244,7 +245,7 @@
       `<strong>${esc(lg.fullName)}</strong> (${esc(lg.abbr)})<br>` +
       `Mã số HTX: ${esc(lg.regNumber)} – ${esc(lg.regInfo)}<br>` +
       `Người đại diện theo pháp luật: ${esc(lg.representativeTitle)} ${esc(lg.representative)} · ` +
-      `Trụ sở: ${esc(C.contact.address)} · ĐT: ${esc(C.contact.phone)}`;
+      `Trụ sở: ${esc(C.contact.address)} · ĐT: ${esc(lg.phone || C.contact.phone)}`;
   }
   $("#copy").textContent = `© ${new Date().getFullYear()} ${C.brand.name}. Bảo lưu mọi quyền.`;
 

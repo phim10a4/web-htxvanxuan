@@ -21,6 +21,7 @@ const CONFIG = {
     regInfo: "Đăng ký lần đầu ngày 07/10/2026 tại Phòng Kinh tế – UBND xã Khánh Vĩnh",
     representative: "Nguyễn Trịnh Khánh Toàn",
     representativeTitle: "Giám đốc",
+    phone: "034 388 9425",            // số của người đại diện, chỉ hiện ở chân trang
   },
 
   /* ---------- Giao diện ----------
@@ -30,11 +31,13 @@ const CONFIG = {
 
   /* ---------- Liên hệ ---------- */
   contact: {
-    phone: "034 388 9425",
-    phoneRaw: "0343889425",           // số dùng cho nút gọi (không dấu cách)
-    zalo: "0343889425",               // số Zalo – sửa nếu Zalo dùng số khác
+    person: "Lê Thị Thanh Xuân",      // người trực tiếp nhận đơn; để trống sẽ chỉ hiện số
+    phone: "0379 921 763",
+    phoneRaw: "0379921763",           // số dùng cho nút gọi (không dấu cách)
+    zalo: "0379921763",               // số Zalo – sửa nếu Zalo dùng số khác
     email: "hiepthu72@gmail.com",
     address: "Thôn Sông Cầu, Xã Khánh Vĩnh, Tỉnh Khánh Hòa",
+    visit: "Vui lòng gọi báo trước để hợp tác xã sắp xếp đón tiếp",   // để trống sẽ ẩn
     workingHours: "",                 // [CẦN BỔ SUNG] ví dụ "7:00 – 17:00, thứ 2 – chủ nhật"; để trống sẽ ẩn
     facebook: "",                     // link fanpage, để trống sẽ ẩn
     mapEmbed: "",                     // link nhúng Google Maps (src của iframe), để trống sẽ ẩn bản đồ
@@ -47,7 +50,7 @@ const CONFIG = {
     video: "assets/video/hero-vuon.mp4",              // video nền trên máy tính; để "" nếu chỉ muốn dùng ảnh
     eyebrow: "Hợp tác xã nông nghiệp hữu cơ",
     title: "Nông sản sạch từ <span>đất lành</span> Khánh Vĩnh",
-    text: "12 ha vườn với bưởi, cam trồng theo hướng hữu cơ; gà, vịt, heo rừng lai nuôi theo hướng thảo dược và đàn bò chăn thả trên đồi cỏ – minh bạch từ trang trại đến bàn ăn.",
+    text: "12 ha vườn với bưởi, cam trồng theo hướng hữu cơ; gà, vịt nuôi theo hướng thảo dược; heo rừng lai và đàn bò thả trên đất đồi – minh bạch từ trang trại đến bàn ăn.",
     ctaPrimary: { label: "Xem sản phẩm", href: "#san-pham" },
     ctaSecondary: { label: "Liên hệ đặt hàng", href: "#lien-he" },
     badges: ["Không thuốc bảo vệ thực vật", "Chăn nuôi thảo dược", "Hạn chế tối đa kháng sinh"],
@@ -63,16 +66,16 @@ const CONFIG = {
 
   /* ---------- Giới thiệu ---------- */
   about: {
-    title: "Câu chuyện Khánh Vĩnh",
+    title: "Chuyện của một vùng đất lành",
     image: "assets/img/vuon-buoi-2.jpg",
     paragraphs: [
-      "Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh ra đời tại thôn Sông Cầu, xã Khánh Vĩnh (Khánh Hòa) từ mong muốn của những người nông dân gắn bó với ruộng vườn: làm ra nông sản mà chính gia đình mình yên tâm ăn mỗi ngày.",
-      "Trên 12 ha đất, chúng tôi có 5 ha bưởi cho trái quanh năm và cam theo mùa – tất cả canh tác theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật.",
-      "Song song là trang trại chăn nuôi theo hướng thảo dược: 6.000 con gà, 2.000 con vịt, đàn heo rừng lai cùng 100 con bò chăn thả tự nhiên trên đồi cỏ. Vật nuôi được bổ sung tỏi, gừng, nghệ vào khẩu phần và hạn chế tối đa kháng sinh.",
+      "Ở Khánh Vĩnh, buổi sáng bắt đầu bằng tiếng gà gọi nhau trong vườn, bằng đàn bò thong thả lên đồi khi núi còn vương mây. Giữa khung cảnh ấy, tại thôn Sông Cầu, chúng tôi chọn một cách làm nông không vội: để cây lớn theo mùa, để vật nuôi được chạy nhảy, và để đất có thời gian hồi lại sức.",
+      "Ở đây, thứ gì cũng có ích cho nhau. Bò ăn cỏ trên đồi, phân bò trở về bón cho gốc bưởi, gốc cam. Dưới tán bưởi, đàn vịt tìm bóng mát. Chuối chín thành bữa ăn cho đàn heo rừng lai. Nhờ vòng tuần hoàn ấy, 12 ha vườn đồi xanh tốt mà không cần đến thuốc bảo vệ thực vật, còn gà được chăm bằng tỏi, gừng, nghệ – những thứ quen thuộc trong gian bếp Việt.",
+      "Chúng tôi tin rằng món ngon bắt đầu từ sự tử tế: tử tế với đất, với con vật mình nuôi và với người sẽ ngồi vào mâm cơm. Mỗi trái bưởi, mỗi con gà rời Khánh Vĩnh đều mang theo một lời hứa giản dị – chỉ bán những gì chính gia đình mình cũng yên tâm ăn.",
     ],
     values: [
       { icon: "🌱", title: "Hữu cơ", text: "Cây ăn quả trồng theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật." },
-      { icon: "🌿", title: "Thảo dược", text: "Vật nuôi được bổ sung tỏi, gừng, nghệ…; hạn chế tối đa kháng sinh." },
+      { icon: "🌿", title: "Thảo dược", text: "Gà, vịt được bổ sung tỏi, gừng, nghệ…; hạn chế tối đa kháng sinh." },
       { icon: "🤝", title: "Minh bạch", text: "Minh bạch từ trang trại đến bàn ăn – nguồn gốc rõ ràng từng sản phẩm." },
     ],
   },
@@ -99,7 +102,7 @@ const CONFIG = {
     { category: "chan-nuoi", name: "Bò", icon: "🐄", image: "assets/img/sp-bo.jpg", featured: true,
       text: "100 con bò chăn thả tự nhiên trên đồi cỏ, ăn thêm cỏ voi xay trộn xác đậu nành và chuối quả.", season: "Liên hệ để đặt" },
     { category: "chan-nuoi", name: "Heo rừng lai", icon: "🐖", image: "assets/img/sp-heo.jpg",
-      text: "Heo rừng lai thả trên đất đồi, ăn thêm chuối quả, nuôi theo hướng thảo dược, hạn chế tối đa kháng sinh.", season: "Liên hệ để đặt" },
+      text: "Thả rông trên đất đồi, ăn chuối, cỏ voi xay trộn xác đậu nành – nguồn thức ăn xanh, gần với tự nhiên.", season: "Liên hệ để đặt" },
   ],
 
   /* ---------- Điểm nhấn: Gà thảo dược ---------- */
@@ -122,7 +125,7 @@ const CONFIG = {
   process: [
     { icon: "🌾", title: "Đất & giống", text: "Bón phân bò cho đất, chọn giống khoẻ, phù hợp đất đồi Khánh Vĩnh." },
     { icon: "💧", title: "Canh tác hữu cơ", text: "Bưởi, cam trồng theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật." },
-    { icon: "🐄", title: "Chăn nuôi thảo dược", text: "Bò chăn thả đồi cỏ; vật nuôi ăn bổ sung tỏi, gừng, nghệ; hạn chế tối đa kháng sinh." },
+    { icon: "🐄", title: "Chăn nuôi thảo dược", text: "Bò chăn thả đồi cỏ; gà, vịt ăn bổ sung tỏi, gừng, nghệ; hạn chế tối đa kháng sinh." },
     { icon: "🧺", title: "Thu hoạch & sơ chế", text: "Thu hái đúng độ chín, sơ chế và đóng gói cẩn thận." },
     { icon: "🚚", title: "Đến bàn ăn", text: "Minh bạch từ trang trại đến bàn ăn của mỗi gia đình." },
   ],
@@ -155,7 +158,7 @@ const CONFIG = {
   /* ---------- Cam kết ---------- */
   commitments: [
     { icon: "✅", title: "Không thuốc BVTV", text: "Cây ăn quả trồng theo hướng hữu cơ, không dùng thuốc bảo vệ thực vật." },
-    { icon: "🌿", title: "Chăn nuôi thảo dược", text: "Bổ sung tỏi, gừng, nghệ… vào khẩu phần; hạn chế tối đa kháng sinh." },
+    { icon: "🌿", title: "Chăn nuôi thảo dược", text: "Bổ sung tỏi, gừng, nghệ… vào khẩu phần gà, vịt; hạn chế tối đa kháng sinh." },
     { icon: "🐄", title: "Chăn thả tự nhiên", text: "Bò thả đồi cỏ, gà vịt nuôi thả vườn – vật nuôi khoẻ mạnh tự nhiên." },
     { icon: "🔍", title: "Minh bạch", text: "Minh bạch từ trang trại đến bàn ăn, nguồn gốc rõ ràng từng sản phẩm." },
   ],
