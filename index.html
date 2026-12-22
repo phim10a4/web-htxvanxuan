@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh – Nông sản sạch, gà thảo dược, cây ăn quả</title>
-  <meta name="description" content="Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh (Khánh Hòa): bưởi, cam, quýt, bầu, bí, mướp; trứng gà và thịt gà Thảo Dược; chăn nuôi bò, heo, gà, vịt theo hướng tự nhiên, an toàn." />
+  <meta name="description" content="Hợp tác xã Nông nghiệp Hữu cơ Khánh Vĩnh (Khánh Hòa): bưởi, cam trồng theo hướng hữu cơ; gà, vịt, bò, heo rừng lai chăn nuôi theo hướng thảo dược, hạn chế tối đa kháng sinh." />
   <meta property="og:title" content="HTX Nông nghiệp Hữu cơ Khánh Vĩnh – Nông sản sạch" />
-  <meta property="og:description" content="Cây ăn quả, rau quả, gà thảo dược và chăn nuôi khép kín theo hướng hữu cơ." />
+  <meta property="og:description" content="Bưởi, cam trồng hướng hữu cơ; gà, vịt, bò, heo rừng lai nuôi theo hướng thảo dược." />
   <meta property="og:image" content="assets/img/vuon-buoi-1.jpg" />
   <meta name="theme-color" content="#1f5e3b" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -14,10 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <!-- Giao diện đã chọn: nạp sẵn để không bị nháy khi tải trang -->
-  <link rel="stylesheet" href="css/themes/theme-c.css" id="themeCss" />
 </head>
-<body class="theme-c">
+<body class="theme-a">
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
@@ -71,7 +69,7 @@
         <div class="section__head reveal">
           <p class="eyebrow">Sản phẩm</p>
           <h2>Nông sản Khánh Vĩnh</h2>
-          <p>Từ vườn cây ăn quả, giàn rau quả đến trại chăn nuôi – tất cả đều do hợp tác xã tự sản xuất.</p>
+          <p>Từ vườn cây ăn quả đến trại chăn nuôi – tất cả đều do hợp tác xã tự sản xuất.</p>
         </div>
         <div class="tabs" id="tabs" role="tablist"></div>
         <div class="products" id="products"></div>
@@ -86,7 +84,7 @@
           <h2 id="hlTitle"></h2>
           <p id="hlText"></p>
           <ul class="checklist" id="hlPoints"></ul>
-          <a href="#lien-he" class="btn btn--accent">Đặt gà / trứng thảo dược</a>
+          <a href="#lien-he" class="btn btn--accent" id="hlCta" data-product="Gà"></a>
         </div>
         <div class="highlight__media reveal" id="hlMedia"></div>
       </div>
@@ -98,7 +96,7 @@
         <div class="section__head reveal">
           <p class="eyebrow">Quy trình</p>
           <h2>Từ đất lành đến bữa cơm nhà</h2>
-          <p>Một vòng tuần hoàn khép kín: phân chuồng nuôi cây, phụ phẩm nuôi vật nuôi.</p>
+          <p>Vòng tuần hoàn trong hợp tác xã: phân bò bón lại cho vườn cây.</p>
         </div>
         <ol class="process" id="process"></ol>
       </div>

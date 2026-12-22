@@ -114,6 +114,7 @@
   $("#hlEyebrow").textContent = hl.eyebrow;
   $("#hlTitle").textContent = hl.title;
   $("#hlText").textContent = hl.text;
+  $("#hlCta").textContent = hl.cta;
   $("#hlPoints").innerHTML = hl.points.map((p) => `<li>${esc(p)}</li>`).join("");
   $("#hlMedia").innerHTML = hl.video
     ? `<video src="${esc(hl.video)}" poster="${esc(hl.image || "")}" autoplay muted loop playsinline aria-label="${esc(hl.title)}"></video>`
@@ -186,8 +187,8 @@
     ["📍", "Địa chỉ", esc(ct.address)],
     ["📞", "Hotline", `<a href="tel:${esc(ct.phoneRaw)}">${esc(ct.phone)}</a>`],
     ["✉️", "Email", `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`],
-    ["🕒", "Giờ làm việc", esc(ct.workingHours)],
   ];
+  if (ct.workingHours) rows.push(["🕒", "Giờ làm việc", esc(ct.workingHours)]);
   if (ct.facebook) rows.push(["👍", "Facebook", `<a href="${esc(ct.facebook)}" target="_blank" rel="noopener">Fanpage ${esc(C.brand.shortName)}</a>`]);
   $("#contactList").innerHTML = rows.map(([i, l, v]) => `<li><span>${i}</span><div><small>${l}</small>${v}</div></li>`).join("");
   $("#contactQuick").innerHTML =
