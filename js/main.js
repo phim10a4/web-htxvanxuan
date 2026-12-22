@@ -344,8 +344,11 @@
       if (en.isIntersecting) links.forEach((l) => l.getAttribute("href") === "#" + en.target.id ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
     }), { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main > section").forEach((s) => spy.observe(s));
-    // Ẩn nút nổi khi đang ở phần liên hệ để không che biểu mẫu
-    new IntersectionObserver(([en]) => $("#float").classList.toggle("is-hidden", en.isIntersecting), { rootMargin: "0px 0px -25% 0px" }).observe($("#lien-he"));
+    // Ẩn nút nổi khi đang ở phần liên hệ (không che biểu mẫu) và, trên điện thoại, khi còn thấy 2 nút đầu trang
+    const near = { form: false, hero: false };
+    const updateFloat = () => $("#float").classList.toggle("is-hidden", near.form || (near.hero && window.innerWidth <= 860));
+    new IntersectionObserver(([en]) => { near.form = en.isIntersecting; updateFloat(); }, { rootMargin: "0px 0px -25% 0px" }).observe($("#lien-he"));
+    new IntersectionObserver(([en]) => { near.hero = en.isIntersecting; updateFloat(); }).observe($("#heroActions"));
   }
 
   /* ---- Hiệu ứng xuất hiện khi cuộn ---- */
