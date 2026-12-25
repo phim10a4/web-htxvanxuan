@@ -3,6 +3,11 @@
   "name": "htxkhanhvinh",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Tên miền riêng: Cloudflare tự tạo bản ghi DNS và chứng chỉ HTTPS
+  "routes": [
+    { "pattern": "htxkhanhvinh.vn", "custom_domain": true },
+    { "pattern": "www.htxkhanhvinh.vn", "custom_domain": true }
+  ],
   "preview_urls": false,
   "assets": { "directory": "./", "not_found_handling": "404-page" }
 }
