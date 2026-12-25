@@ -23,7 +23,7 @@ Mở http://localhost:8000
 Website chạy trên Cloudflare Workers, tự cập nhật mỗi khi có thay đổi trên GitHub.
 - `wrangler.jsonc`: cấu hình Cloudflare. `.assetsignore`: những thứ không đưa lên web.
 - `_headers`: bộ nhớ đệm và bảo mật. Muốn nhúng dịch vụ ngoài (chat, thống kê…) phải thêm địa chỉ của nó vào `Content-Security-Policy`.
-- Khi có tên miền riêng: đổi địa chỉ `canonical`, `og:url`, `og:image` trong `index.html`, và trong `robots.txt`, `sitemap.xml`.
+- Địa chỉ web: https://htxkhanhvinh.vn (mua ở Mắt Bão, nameserver trỏ về Cloudflare, khai trong `routes` của `wrangler.jsonc`). Địa chỉ workers.dev cũ vẫn chạy.
 
 ## Chọn giao diện
 Có 4 phương án. Ảnh chụp từng phần của bản đang dùng (A) trên máy tính nằm trong thư mục `mockups/`.

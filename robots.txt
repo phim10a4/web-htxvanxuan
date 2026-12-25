@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://htxkhanhvinh.huyhoangdo1999.workers.dev/sitemap.xml
+Sitemap: https://htxkhanhvinh.vn/sitemap.xml

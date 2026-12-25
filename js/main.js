@@ -328,7 +328,7 @@
     name: C.brand.name,
     alternateName: C.brand.shortName,
     slogan: C.brand.slogan,
-    url: location.origin + "/",
+    url: $('link[rel="canonical"]').href,
     image: $('meta[property="og:image"]').content,
     telephone: "+84" + ct.phoneRaw.replace(/^0/, ""),
     email: ct.email,
