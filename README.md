@@ -11,8 +11,8 @@ Tìm các chỗ ghi `[CẦN BỔ SUNG]` và thay bằng thông tin thật.
 - Đổi màu: sửa biến trong khối `:root` đầu file `css/style.css`.
 
 ## Logo
-Bộ file gốc nằm trong `logo/` (SVG, PDF để in; PNG nền trong suốt). Sửa màu, chữ ở khối `CONFIG` trong `logo/tao-logo.py`.
-Bản dùng trên web: `assets/img/logo-khanh-vinh.svg`.
+Bộ file gốc nằm trong `logo/` (SVG, PDF để in; PNG nền trong suốt), dựng lại thành đường nét từ ảnh logo HTX cung cấp.
+Bản dùng trên web: `assets/img/logo-chu-k.svg`.
 
 ## Nhận đơn tự động
 Đơn từ form được gửi vào Gmail và Google Sheet. Cài đặt theo `nhan-don-hang/HUONG-DAN.md`.
